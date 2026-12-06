@@ -1,0 +1,17 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+node_modules
+vendor
+public/build
+storage/logs/*
+storage/app/private/*
+tests
+sadaco-ml/.venv
+sadaco-ml/.env
+sadaco-ml/.pytest_cache
+sadaco-ml/artifacts/*.joblib
+sadaco-ml/artifacts/*.json
+sadaco-ml/tests

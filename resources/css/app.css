@@ -1,0 +1,299 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Roboto', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --color-primary: #064e3b;
+    --color-primary-light: #047857;
+    --color-secondary: #e2e8f0;
+    --color-success: #0d9488;
+    --color-warning: #f59e0b;
+    --color-pending: #d97706;
+    --color-danger: #b91c1c;
+}
+
+@layer base {
+    html {
+        background-color: #e2e8f0;
+        font-family: var(--font-sans);
+    }
+
+    body {
+        @apply antialiased overflow-x-hidden text-sm text-slate-800;
+        background-color: #f1f5f9;
+    }
+}
+
+/* ===== Enigma Boxed Floating Top Bar ===== */
+.enigma-top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 65px;
+    z-index: 51;
+    padding: 40px 40px 0 40px;
+    background: linear-gradient(to bottom, #f1f5f9 45%, transparent 100%);
+}
+
+.enigma-top-bar::before {
+    content: "";
+    position: absolute;
+    height: 65px;
+    inset: 0;
+    top: 0;
+    margin: 12px 28px 0 28px;
+    background-color: rgb(6 78 59 / 0.28);
+    border-radius: 0.75rem;
+    pointer-events: none;
+}
+
+.enigma-top-bar::after {
+    content: "";
+    position: absolute;
+    height: 65px;
+    inset: 0;
+    top: 0;
+    margin: 20px 12px 0 12px;
+    background-color: #064e3b;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 14px rgb(15 23 42 / 0.14);
+    pointer-events: none;
+}
+
+.enigma-top-bar__inner {
+    position: relative;
+    z-index: 10;
+    height: 65px;
+    margin-top: -20px;
+    display: flex;
+    align-items: center;
+}
+
+@media (max-width: 767px) {
+    .enigma-top-bar {
+        position: sticky;
+        height: 64px;
+        padding: 0 16px;
+        background: #064e3b;
+        border-bottom: 1px solid rgb(255 255 255 / 0.08);
+    }
+
+    .enigma-top-bar::before,
+    .enigma-top-bar::after {
+        display: none;
+    }
+
+    .enigma-top-bar__inner {
+        height: 64px;
+        margin-top: 0;
+    }
+}
+
+/* ===== Enigma Light Side Navigation with Active Chevron Notch ===== */
+.enigma-side-nav {
+    width: 260px;
+    flex-shrink: 0;
+    padding: 112px 20px 48px 20px;
+    background-color: #e2e8f0;
+    min-height: 100vh;
+    position: relative;
+    z-index: 40;
+}
+
+.enigma-side-menu {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    padding-left: 18px;
+    padding-right: 14px;
+    margin-bottom: 4px;
+    border-radius: 0.75rem;
+    color: #475569;
+    font-weight: 400;
+    position: relative;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.enigma-side-menu:hover:not(.enigma-side-menu--active) {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    border-bottom: 3px solid rgb(0 0 0 / 0.06);
+}
+
+.enigma-side-menu--active {
+    background-color: #f1f5f9;
+    color: #064e3b;
+    font-weight: 500;
+    border-bottom: 3px solid rgb(0 0 0 / 0.08);
+}
+
+.enigma-side-menu--active::after {
+    content: "";
+    width: 20px;
+    height: 76px;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: -20px;
+    margin: auto 0;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='80' viewBox='0 0 20 122.1'%3E%3Cpath d='M16.038 122H16v-2.213a95.805 95.805 0 00-2.886-20.735 94.894 94.894 0 00-7.783-20.434A39.039 39.039 0 010 61.051a39.035 39.035 0 015.331-17.567 94.9 94.9 0 007.783-20.435A95.746 95.746 0 0016 2.314V0h4v122h-3.961v.1l-.001-.1z' fill='%23f1f5f9'/%3E%3C/svg%3E");
+}
+
+/* ===== Enigma Content Canvas ===== */
+.enigma-content {
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+    background-color: #f1f5f9;
+    padding: 108px 28px 40px 28px;
+}
+
+@media (max-width: 767px) {
+    .enigma-content {
+        padding: 20px 16px 36px 16px;
+    }
+}
+
+/* ===== Enigma Box Surface & Stacked Report-Box ===== */
+.enigma-box {
+    background-color: #ffffff;
+    border-radius: 0.375rem;
+    box-shadow: 0px 3px 20px #0000000b;
+    border: 1px solid rgb(226 232 240 / 0.65);
+}
+
+.enigma-report-box {
+    position: relative;
+}
+
+.enigma-report-box::before {
+    content: "";
+    width: 90%;
+    height: 100%;
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: 10px auto 0 auto;
+    border-radius: 0.375rem;
+    background-color: #f8fafc;
+    box-shadow: 0px 3px 20px #0000000b;
+    border: 1px solid rgb(226 232 240 / 0.6);
+    z-index: 0;
+}
+
+.enigma-report-box__card {
+    position: relative;
+    z-index: 1;
+    background-color: #ffffff;
+    border-radius: 0.375rem;
+    box-shadow: 0px 3px 20px #0000000b;
+    border: 1px solid rgb(226 232 240 / 0.65);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.enigma-report-box:hover .enigma-report-box__card {
+    transform: scale(1.018);
+    box-shadow: 0px 8px 24px #00000012;
+}
+
+/* ===== Enigma Split-Curve Auth Layout ===== */
+.enigma-login {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    background-color: #ffffff;
+}
+
+.enigma-login::before {
+    content: "";
+    position: absolute;
+    top: -28%;
+    bottom: -15%;
+    left: -13%;
+    width: 57%;
+    transform: rotate(-4deg);
+    background-color: rgb(6 78 59 / 0.18);
+    border-radius: 100%;
+    pointer-events: none;
+}
+
+.enigma-login::after {
+    content: "";
+    position: absolute;
+    top: -20%;
+    bottom: -12%;
+    left: -13%;
+    width: 57%;
+    transform: rotate(-4deg);
+    background-color: #064e3b;
+    border-radius: 100%;
+    pointer-events: none;
+}
+
+@media (max-width: 1279px) {
+    .enigma-login {
+        background-color: #064e3b;
+    }
+
+    .enigma-login::before,
+    .enigma-login::after {
+        display: none;
+    }
+}
+
+/* ===== Enigma Form Controls & Buttons ===== */
+.enigma-input {
+    @apply block w-full rounded-md border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 shadow-2xs transition focus:border-emerald-800 focus:ring-4 focus:ring-emerald-900/15 focus:outline-none;
+}
+
+.enigma-btn-primary {
+    @apply inline-flex items-center justify-center rounded-md bg-[#064e3b] px-4 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-[#065f46];
+}
+
+.enigma-btn-outline {
+    @apply inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50;
+}
+
+/* Subtle Enigma entrance animation */
+@keyframes enigma-intro-y {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.intro-y {
+    animation: enigma-intro-y 0.35s ease-out both;
+}
+
+/* Harmonize all portal cards, inputs, and buttons with Enigma's crisp 6px enterprise geometry */
+.enigma-content .rounded-2xl {
+    border-radius: 0.375rem;
+    box-shadow: 0px 3px 20px #0000000b;
+    border-color: rgb(226 232 240 / 0.75);
+}
+
+.enigma-content .rounded-xl {
+    border-radius: 0.375rem;
+}
+
+.enigma-content thead {
+    background-color: #f8fafc;
+}
+
+.enigma-content th {
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: #475569;
+}
+

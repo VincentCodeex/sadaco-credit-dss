@@ -1,0 +1,50 @@
+databases:
+  - name: sadaco-postgres
+    plan: free
+    databaseName: sadaco_db
+    user: sadaco_user
+
+services:
+  - type: web
+    name: sadaco-credit-dss
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: SADACO Credit DSS
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        sync: false # Paste output of: php artisan key:generate --show
+      - key: APP_URL
+        sync: false # e.g. https://sadaco-credit-dss.onrender.com
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: SESSION_DRIVER
+        value: database
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: database
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        fromDatabase:
+          name: sadaco-postgres
+          property: connectionString
+      - key: DB_SSLMODE
+        value: prefer
+      - key: ML_SERVICE_URL
+        value: http://127.0.0.1:8001
+      - key: ML_SERVICE_API_KEY
+        generateValue: true
+      - key: RUN_MIGRATIONS_ON_BOOT
+        value: "true"
+      - key: MAIL_MAILER
+        value: log
