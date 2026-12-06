@@ -1,9 +1,3 @@
-databases:
-  - name: sadaco-postgres
-    plan: free
-    databaseName: sadaco_db
-    user: sadaco_user
-
 services:
   - type: web
     name: sadaco-credit-dss
@@ -35,9 +29,9 @@ services:
       - key: DB_CONNECTION
         value: pgsql
       - key: DB_URL
-        fromDatabase:
-          name: sadaco-postgres
-          property: connectionString
+        sync: false # Paste Internal Database URL from your existing Render PostgreSQL (or Neon/Supabase URL)
+      - key: DB_SEARCH_PATH
+        value: sadaco
       - key: DB_SSLMODE
         value: prefer
       - key: ML_SERVICE_URL

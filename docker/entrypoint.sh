@@ -19,6 +19,28 @@ if [ ! -f /var/www/html/sadaco-ml/artifacts/active.json ]; then
     su -s /bin/sh www-data -c "cd /var/www/html/sadaco-ml && /var/www/html/sadaco-ml/.venv/bin/python -m app.train_cli --synthetic-dev --samples 400 >/dev/null"
 fi
 
+# Ensure isolated PostgreSQL schema exists when reusing a shared PostgreSQL database
+if [ "${DB_CONNECTION:-}" = "pgsql" ] && [ -n "${DB_SEARCH_PATH:-}" ] && [ "${DB_SEARCH_PATH}" != "public" ]; then
+    echo "[entrypoint] Ensuring PostgreSQL schema '${DB_SEARCH_PATH}' exists..."
+    for attempt in 1 2 3 4 5; do
+        if php -r '
+            require "/var/www/html/vendor/autoload.php";
+            $app = require "/var/www/html/bootstrap/app.php";
+            $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+            $schema = env("DB_SEARCH_PATH", "public");
+            if (!preg_match("/^[a-zA-Z_][a-zA-Z0-9_]*$/", $schema)) {
+                fwrite(STDERR, "Invalid DB_SEARCH_PATH\n");
+                exit(1);
+            }
+            Illuminate\Support\Facades\DB::statement("CREATE SCHEMA IF NOT EXISTS \"" . $schema . "\"");
+        '; then
+            break
+        fi
+        echo "[entrypoint] Waiting for PostgreSQL before creating schema (attempt ${attempt}/5)..."
+        sleep 3
+    done
+fi
+
 # Run migrations and idempotent default seeders with brief PostgreSQL cold-boot retry
 if [ "${RUN_MIGRATIONS_ON_BOOT:-true}" = "true" ]; then
     echo "[entrypoint] Running Laravel migrations and idempotent seeders..."
