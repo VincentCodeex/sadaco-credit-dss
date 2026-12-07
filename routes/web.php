@@ -8,6 +8,7 @@ use App\Http\Controllers\Portal\AdminMembershipController;
 use App\Http\Controllers\Portal\AdminPortalController;
 use App\Http\Controllers\Portal\DssController;
 use App\Http\Controllers\Portal\FacilityBookingController;
+use App\Http\Controllers\Portal\GovernanceComplianceController;
 use App\Http\Controllers\Portal\MemberLoanController;
 use App\Http\Controllers\Portal\MemberPortalController;
 use App\Http\Controllers\Portal\MemberProfileController;
@@ -77,6 +78,7 @@ Route::middleware(['auth', 'active.account', 'role:super_admin'])
         Route::post('/livelihood/run', [SuperAdminActionController::class, 'runLivelihoodEvaluation'])->name('livelihood.run');
         Route::get('/reports', [SuperAdminPortalController::class, 'reports'])->name('reports');
         Route::get('/reports/export/{type}/{format}', [ReportExportController::class, 'export'])->name('reports.export');
+        Route::get('/compliance-pack', [GovernanceComplianceController::class, 'caprPack'])->name('compliance-pack');
         Route::get('/audit', [SuperAdminPortalController::class, 'audit'])->name('audit');
     });
 
@@ -124,6 +126,7 @@ Route::middleware(['auth', 'active.account', 'role:admin'])
 
         Route::get('/reports', [AdminPortalController::class, 'reports'])->name('reports');
         Route::get('/reports/export/{type}/{format}', [ReportExportController::class, 'export'])->name('reports.export');
+        Route::get('/compliance-pack', [GovernanceComplianceController::class, 'caprPack'])->name('compliance-pack');
     });
 
 Route::middleware(['auth', 'active.account', 'role:member'])

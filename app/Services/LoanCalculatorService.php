@@ -8,8 +8,12 @@ use Carbon\CarbonInterface;
 
 class LoanCalculatorService
 {
+    public function __construct(
+        private readonly ?PolicyService $policy = null,
+    ) {}
+
     /**
-     * Compute deductions, total interest, net proceeds, and monthly schedule from configurable LoanProduct rules.
+     * Compute itemized deductions, total interest, net proceeds, and monthly schedule from configurable LoanProduct rules.
      *
      * @return array{
      *     principal: float,
@@ -41,8 +45,8 @@ class LoanCalculatorService
 
         if ((float) $product->insurance_rate > 0) {
             $deductions[] = [
-                'deduction_type' => 'insurance',
-                'label' => 'Loan Insurance ('.number_format((float) $product->insurance_rate, 2).'%)',
+                'deduction_type' => 'insurance_premium',
+                'label' => 'Loan Insurance Premium ('.number_format((float) $product->insurance_rate, 2).'%)',
                 'rate_applied' => (float) $product->insurance_rate,
                 'amount' => round($principal * (((float) $product->insurance_rate) / 100.0), 2),
             ];
@@ -50,10 +54,20 @@ class LoanCalculatorService
 
         if ((float) $product->retention_rate > 0) {
             $deductions[] = [
-                'deduction_type' => 'retention',
-                'label' => 'CBU / Savings Retention ('.number_format((float) $product->retention_rate, 2).'%)',
+                'deduction_type' => 'loan_retention_cbu',
+                'label' => 'Loan Retention — CBU ('.number_format((float) $product->retention_rate, 2).'%)',
                 'rate_applied' => (float) $product->retention_rate,
                 'amount' => round($principal * (((float) $product->retention_rate) / 100.0), 2),
+            ];
+        }
+
+        $savingsRate = (float) ($product->savings_deduction_rate ?? 0);
+        if ($savingsRate > 0) {
+            $deductions[] = [
+                'deduction_type' => 'savings_deduction',
+                'label' => 'Savings Deduction ('.number_format($savingsRate, 2).'%)',
+                'rate_applied' => $savingsRate,
+                'amount' => round($principal * ($savingsRate / 100.0), 2),
             ];
         }
 
@@ -77,13 +91,13 @@ class LoanCalculatorService
             ];
         }
 
-        $totalDeductions = round(array_sum(array_column($deductions, 'amount')), 2);
-        $netProceeds = round(max(0.0, $principal - $totalDeductions), 2);
-
         $schedule = [];
         $remainingPrincipal = $principal;
         $basePrincipalPerMonth = round($principal / $termMonths, 2);
         $totalInterest = 0.0;
+
+        $deductPrepaidInterest = (bool) $product->prepaid_interest
+            && ($this->policy?->getBool('lending.relod_deduct_prepaid_interest', false) ?? false);
 
         for ($i = 1; $i <= $termMonths; $i++) {
             $principalDue = $i === $termMonths
@@ -94,20 +108,34 @@ class LoanCalculatorService
                 ? round($principal * $monthlyRate, 2)
                 : round($remainingPrincipal * $monthlyRate, 2);
 
-            $totalDue = round($principalDue + $interestDue, 2);
             $totalInterest = round($totalInterest + $interestDue, 2);
+            $scheduledInterest = $deductPrepaidInterest ? 0.0 : $interestDue;
+            $totalDue = round($principalDue + $scheduledInterest, 2);
             $remainingPrincipal = round(max(0.0, $remainingPrincipal - $principalDue), 2);
 
             $schedule[] = [
                 'installment_no' => $i,
                 'due_date' => $start->copy()->addMonths($i)->toDateString(),
                 'principal_due' => $principalDue,
-                'interest_due' => $interestDue,
+                'interest_due' => $scheduledInterest,
                 'total_due' => $totalDue,
             ];
         }
 
-        $totalPayable = round($principal + $totalInterest, 2);
+        if ($deductPrepaidInterest && $totalInterest > 0) {
+            $deductions[] = [
+                'deduction_type' => 'prepaid_interest',
+                'label' => 'Pre-Paid Interest ('.number_format((float) $product->interest_rate, 2).'%)',
+                'rate_applied' => (float) $product->interest_rate,
+                'amount' => $totalInterest,
+            ];
+        }
+
+        $totalDeductions = round(array_sum(array_column($deductions, 'amount')), 2);
+        $netProceeds = round(max(0.0, $principal - $totalDeductions), 2);
+        $totalPayable = $deductPrepaidInterest
+            ? round($principal, 2)
+            : round($principal + $totalInterest, 2);
 
         return [
             'principal' => round($principal, 2),
@@ -122,19 +150,19 @@ class LoanCalculatorService
         ];
     }
 
-    public function calculateLatePenalty(Loan $loan, float $unpaidInstallmentAmount, int $daysOverdue): float
+    public function calculateLatePenalty(Loan $loan, float $outstandingBalance, int $daysOverdue): float
     {
         $product = $loan->loanProduct;
         $graceDays = (int) ($product?->penalty_grace_days ?? 0);
 
-        if ($daysOverdue <= $graceDays || $unpaidInstallmentAmount <= 0) {
+        if ($daysOverdue <= $graceDays || $outstandingBalance <= 0) {
             return 0.0;
         }
 
-        $penaltyRate = ((float) ($product?->late_penalty_rate ?? 0)) / 100.0;
+        $penaltyRate = ((float) ($product?->late_penalty_rate ?? 1.0)) / 100.0;
         $effectiveDays = $daysOverdue - $graceDays;
         $monthsFraction = max(1.0, ceil($effectiveDays / 30.0));
 
-        return round($unpaidInstallmentAmount * $penaltyRate * $monthsFraction, 2);
+        return round($outstandingBalance * $penaltyRate * $monthsFraction, 2);
     }
 }

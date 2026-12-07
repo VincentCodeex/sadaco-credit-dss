@@ -193,7 +193,7 @@ class AdminLoanController extends Controller
                 ]);
             }
 
-            $retention = $loan->deductions()->where('deduction_type', 'retention')->sum('amount');
+            $retention = $loan->deductions()->whereIn('deduction_type', ['retention', 'loan_retention_cbu'])->sum('amount');
             if ((float) $retention > 0 && $loan->user->memberProfile) {
                 $profile = $loan->user->memberProfile;
                 $newCbu = round(((float) $profile->cbu_balance) + (float) $retention, 2);
@@ -207,6 +207,25 @@ class AdminLoanController extends Controller
                     'balance_after' => $newCbu,
                     'reference_no' => $loan->loan_no,
                     'remarks' => "Loan CBU retention from {$loan->loan_no}",
+                    'recorded_by' => $admin->id,
+                    'transacted_at' => $disbursedAt,
+                ]);
+            }
+
+            $savingsDeduction = $loan->deductions()->where('deduction_type', 'savings_deduction')->sum('amount');
+            if ((float) $savingsDeduction > 0 && $loan->user->memberProfile) {
+                $profile = $loan->user->memberProfile->fresh();
+                $newSavings = round(((float) $profile->savings_balance) + (float) $savingsDeduction, 2);
+                $profile->update(['savings_balance' => $newSavings]);
+
+                PassbookTransaction::query()->create([
+                    'user_id' => $loan->user_id,
+                    'account_type' => 'savings',
+                    'transaction_type' => 'loan_savings_deduction',
+                    'amount' => $savingsDeduction,
+                    'balance_after' => $newSavings,
+                    'reference_no' => $loan->loan_no,
+                    'remarks' => "1% savings deduction from {$loan->loan_no}",
                     'recorded_by' => $admin->id,
                     'transacted_at' => $disbursedAt,
                 ]);

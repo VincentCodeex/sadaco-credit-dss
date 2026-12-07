@@ -12,13 +12,20 @@ class ShareCertificate extends Model
      */
     protected $fillable = [
         'annual_share_pledge_id',
+        'share_subscription_id',
         'user_id',
         'certificate_number',
+        'share_class',
         'shares_count',
         'par_value',
         'total_amount',
         'issued_by',
+        'chairperson_id',
+        'secretary_id',
         'issued_at',
+        'status',
+        'lost_affidavit_path',
+        'replaces_certificate_id',
         'pdf_path',
     ];
 
@@ -37,6 +44,11 @@ class ShareCertificate extends Model
     public function annualSharePledge(): BelongsTo
     {
         return $this->belongsTo(AnnualSharePledge::class);
+    }
+
+    public function shareSubscription(): BelongsTo
+    {
+        return $this->belongsTo(ShareSubscription::class);
     }
 
     public function user(): BelongsTo

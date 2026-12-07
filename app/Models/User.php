@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\AccountStatus;
+use App\Enums\GovernanceRoleFlag;
 use App\Enums\UserRole;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -65,6 +66,16 @@ class User extends Authenticatable
         return $this->hasOne(MemberProfile::class);
     }
 
+    public function personalDataSheet(): HasOne
+    {
+        return $this->hasOne(PersonalDataSheet::class);
+    }
+
+    public function membershipTerminations(): HasMany
+    {
+        return $this->hasMany(MembershipTermination::class);
+    }
+
     public function membershipApplications(): HasMany
     {
         return $this->hasMany(MembershipApplication::class);
@@ -123,6 +134,44 @@ class User extends Authenticatable
     public function auditLogs(): HasMany
     {
         return $this->hasMany(AuditLog::class);
+    }
+
+    public function committeeAssignments(): HasMany
+    {
+        return $this->hasMany(CommitteeAssignment::class);
+    }
+
+    public function hasGovernanceFlag(GovernanceRoleFlag|string $flag): bool
+    {
+        $flagValue = $flag instanceof GovernanceRoleFlag ? $flag->value : $flag;
+        $today = now()->toDateString();
+
+        return $this->committeeAssignments()
+            ->where('role_flag', $flagValue)
+            ->where('is_active', true)
+            ->whereDate('term_start', '<=', $today)
+            ->where(function ($query) use ($today): void {
+                $query->whereNull('term_end')
+                    ->orWhereDate('term_end', '>=', $today);
+            })
+            ->exists();
+    }
+
+    public function isCreditCommitteeMember(): bool
+    {
+        return $this->hasGovernanceFlag(GovernanceRoleFlag::CreditChair)
+            || $this->hasGovernanceFlag(GovernanceRoleFlag::CreditMember);
+    }
+
+    public function isBoardMember(): bool
+    {
+        return $this->hasGovernanceFlag(GovernanceRoleFlag::BoardChair)
+            || $this->hasGovernanceFlag(GovernanceRoleFlag::BoardMember);
+    }
+
+    public function isReadOnlyAuditor(): bool
+    {
+        return $this->hasGovernanceFlag(GovernanceRoleFlag::AuditorReadonly);
     }
 
     public function hasRole(UserRole ...$roles): bool

@@ -34,6 +34,21 @@ class MembershipApplication extends Model
         'approved_by',
         'approved_at',
         'rejection_reason',
+        'membership_fee_or_no',
+        'membership_fee_refunded_at',
+        'membership_fee_refund_or_no',
+        'initial_shares_subscribed',
+        'initial_shares_paid',
+        'gm_recommended_by',
+        'gm_recommended_at',
+        'board_resolution_id',
+        'secretary_attested_by',
+        'board_chair_approved_by',
+        'decision_due_at',
+        'appealed_at',
+        'appeal_due_at',
+        'appeal_decision',
+        'appeal_decided_at',
     ];
 
     /**
@@ -50,7 +65,20 @@ class MembershipApplication extends Model
             'initial_share_capital_paid' => 'decimal:2',
             'payment_verified_at' => 'datetime',
             'approved_at' => 'datetime',
+            'membership_fee_refunded_at' => 'datetime',
+            'initial_shares_subscribed' => 'integer',
+            'initial_shares_paid' => 'integer',
+            'gm_recommended_at' => 'datetime',
+            'decision_due_at' => 'date',
+            'appealed_at' => 'datetime',
+            'appeal_due_at' => 'date',
+            'appeal_decided_at' => 'datetime',
         ];
+    }
+
+    public function boardResolution(): BelongsTo
+    {
+        return $this->belongsTo(BoardResolution::class);
     }
 
     public function user(): BelongsTo

@@ -8,6 +8,7 @@ enum LoanApplicationStatus: string
     case UnderVerification = 'under_verification';
     case Verified = 'verified';
     case Assessed = 'assessed';
+    case UnderReview = 'under_review';
     case Approved = 'approved';
     case Rejected = 'rejected';
     case Disbursed = 'disbursed';

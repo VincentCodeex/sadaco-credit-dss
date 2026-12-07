@@ -33,6 +33,19 @@ class LoanApplication extends Model
         'verified_at',
         'decided_by',
         'decided_at',
+        'encoded_by',
+        'maker_name',
+        'spouse_name',
+        'co_maker_name',
+        'co_maker_user_id',
+        'land_area_ha',
+        'land_tenure',
+        'loan_cycle_number',
+        'deterministic_ceiling',
+        'model_recommended_amount',
+        'override_justification',
+        'routed_to_board',
+        'board_resolution_id',
     ];
 
     /**
@@ -47,11 +60,31 @@ class LoanApplication extends Model
             'verified_income' => 'decimal:2',
             'verified_liabilities' => 'decimal:2',
             'approved_amount' => 'decimal:2',
+            'land_area_ha' => 'decimal:2',
+            'loan_cycle_number' => 'integer',
+            'deterministic_ceiling' => 'decimal:2',
+            'model_recommended_amount' => 'decimal:2',
             'has_outside_loans' => 'boolean',
             'collateral_declared' => 'boolean',
+            'routed_to_board' => 'boolean',
             'verified_at' => 'datetime',
             'decided_at' => 'datetime',
         ];
+    }
+
+    public function approvals(): HasMany
+    {
+        return $this->hasMany(LoanApproval::class)->orderBy('step_order');
+    }
+
+    public function encoder(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'encoded_by');
+    }
+
+    public function boardResolution(): BelongsTo
+    {
+        return $this->belongsTo(BoardResolution::class);
     }
 
     public function user(): BelongsTo

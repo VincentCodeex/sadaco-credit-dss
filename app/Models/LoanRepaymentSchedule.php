@@ -13,6 +13,7 @@ class LoanRepaymentSchedule extends Model
      */
     protected $fillable = [
         'loan_id',
+        'restructuring_id',
         'installment_no',
         'due_date',
         'principal_due',

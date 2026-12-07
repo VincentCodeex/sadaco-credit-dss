@@ -11,6 +11,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
             DefaultUsersSeeder::class,
             SystemSettingsSeeder::class,
+            PolicySettingsSeeder::class,
+            ChartOfAccountsSeeder::class,
             LoanProductSeeder::class,
             FacilitySeeder::class,
             LivelihoodRewardCriteriaSeeder::class,

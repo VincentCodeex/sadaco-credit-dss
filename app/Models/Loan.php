@@ -30,6 +30,11 @@ class Loan extends Model
         'disbursed_at',
         'disbursed_by',
         'maturity_date',
+        'deductions_acknowledged_at',
+        'borrower_acknowledgment_ref',
+        'restructuring_count',
+        'rehabilitation_required',
+        'legal_action_started_at',
     ];
 
     /**
@@ -48,7 +53,16 @@ class Loan extends Model
             'outstanding_balance' => 'decimal:2',
             'disbursed_at' => 'datetime',
             'maturity_date' => 'date',
+            'deductions_acknowledged_at' => 'datetime',
+            'restructuring_count' => 'integer',
+            'rehabilitation_required' => 'boolean',
+            'legal_action_started_at' => 'datetime',
         ];
+    }
+
+    public function restructurings(): HasMany
+    {
+        return $this->hasMany(Restructuring::class)->orderBy('restructuring_no');
     }
 
     public function loanApplication(): BelongsTo

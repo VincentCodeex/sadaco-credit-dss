@@ -30,6 +30,15 @@ class MemberProfile extends Model
         'current_loan_cycle',
         'current_loan_limit',
         'joined_at',
+        'is_legacy_cap_exempt',
+        'continuing_education_completed_at',
+        'patronage_compliant',
+        'is_class_a',
+        'voting_suspended_by_board',
+        'voting_reinstated_resolution_id',
+        'credit_standing',
+        'rehabilitated_at',
+        'membership_approved_at',
     ];
 
     /**
@@ -47,6 +56,13 @@ class MemberProfile extends Model
             'savings_balance' => 'decimal:2',
             'current_loan_limit' => 'decimal:2',
             'joined_at' => 'datetime',
+            'is_legacy_cap_exempt' => 'boolean',
+            'continuing_education_completed_at' => 'datetime',
+            'patronage_compliant' => 'boolean',
+            'is_class_a' => 'boolean',
+            'voting_suspended_by_board' => 'boolean',
+            'rehabilitated_at' => 'datetime',
+            'membership_approved_at' => 'datetime',
         ];
     }
 

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AuthApiController;
+use App\Http\Controllers\Api\V1\BylawsComplianceController;
 use App\Http\Controllers\Api\V1\MemberApiController;
 use App\Http\Controllers\Api\V1\NonMemberApiController;
 use App\Http\Controllers\Api\V1\OperatorApiController;
@@ -31,6 +32,8 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             ->name('member.')
             ->group(function (): void {
                 Route::get('/dashboard', [MemberApiController::class, 'dashboard'])->name('dashboard');
+                Route::get('/standing', [BylawsComplianceController::class, 'standing'])->name('standing');
+                Route::post('/loan-preview', [BylawsComplianceController::class, 'loanPreview'])->name('loan-preview');
                 Route::get('/passbook', [MemberApiController::class, 'passbook'])->name('passbook');
                 Route::get('/loans', [MemberApiController::class, 'loans'])->name('loans.index');
                 Route::post('/loans', [MemberApiController::class, 'storeLoan'])->name('loans.store');
