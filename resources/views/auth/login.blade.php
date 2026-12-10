@@ -1,45 +1,51 @@
 <x-layouts.guest :title="__('Sign In')" :bare="true">
-    <div class="enigma-login px-4 py-6 sm:px-8">
-        <div class="relative z-10 mx-auto max-w-7xl">
-            <div class="block min-h-screen xl:grid xl:grid-cols-2 xl:gap-4">
-                {{-- Left Curved Primary Info Panel (Authentic Enigma) --}}
-                <div class="hidden min-h-screen flex-col xl:flex">
-                    <a href="{{ route('home') }}" class="flex items-center pt-5">
-                        <img src="{{ asset('images/sadaco-logo.jpg') }}" alt="SADACO Official Seal"
-                             class="h-10 w-10 rounded-full bg-white p-0.5 object-cover shadow-xs">
-                        <span class="ml-3 text-lg font-medium text-white">SADACO</span>
-                    </a>
+    <div class="sadaco-auth-shell">
+        {{-- Left Curved Agricultural Photo Panel --}}
+        <div class="sadaco-auth-curve" aria-hidden="true">
+            <img src="{{ asset('images/sadaco-auth-bg.jpg') }}" alt="" class="sadaco-auth-curve__img">
+            <div class="sadaco-auth-curve__scrim"></div>
+        </div>
 
-                    <div class="my-auto pr-16">
-                        <img src="{{ asset('images/sadaco-logo.jpg') }}" alt="SADACO Cooperative Seal"
-                             class="h-36 w-36 rounded-full bg-white p-1.5 shadow-xl ring-4 ring-white/15">
-                        <div class="mt-8 text-4xl font-medium leading-tight text-white">
-                            {{ __('A few more clicks to sign in to your portal.') }}
-                        </div>
-                        <div class="mt-4 text-base text-white/75">
-                            San Agustin DAVSUR Agriculture Cooperative — Lending Decision Support (XGBoost + SHAP) &amp; Agricultural Facilities System.
-                        </div>
-                        <p class="mt-3 text-xs font-medium tracking-widest uppercase text-amber-300">
-                            One Vision, One Belief, One Feeling
-                        </p>
-                    </div>
+        <div class="relative z-10 mx-auto flex min-h-screen max-w-7xl flex-col xl:grid xl:grid-cols-12">
+            {{-- Left Brand & Message Overlay --}}
+            <div class="hidden xl:col-span-5 xl:flex xl:flex-col xl:items-center xl:justify-between xl:px-10 xl:py-14 xl:text-center">
+                <a href="{{ route('home') }}" class="mt-6 flex flex-col items-center">
+                    <img src="{{ asset('images/sadaco-logo.jpg') }}" alt="SADACO Official Seal"
+                         class="h-44 w-44 rounded-full bg-white p-1.5 object-cover shadow-2xl ring-4 ring-white/25">
+                    <span class="mt-5 text-3xl font-bold tracking-[0.24em] text-white drop-shadow-sm">SADACO</span>
+                    <span class="mt-1 text-sm font-medium text-white/90 drop-shadow-xs">
+                        San Agustin DAVSUR Agriculture Cooperative
+                    </span>
+                </a>
+
+                <div class="mb-6 max-w-sm rounded-xl bg-slate-950/35 px-5 py-4 text-left backdrop-blur-[2px] ring-1 ring-white/10">
+                    <h2 class="text-2xl font-semibold leading-snug text-white drop-shadow-xs">
+                        {{ __('A few more clicks to sign in to your portal.') }}
+                    </h2>
+                    <p class="mt-2 text-xs leading-relaxed text-white/85">
+                        San Agustin DAVSUR Agriculture Cooperative — Lending Decision Support (XGBoost + SHAP) &amp; Agricultural Facilities System.
+                    </p>
+                    <p class="mt-2.5 text-[11px] font-semibold tracking-widest uppercase text-amber-300">
+                        One Vision, One Belief, One Feeling
+                    </p>
+                </div>
+            </div>
+
+            {{-- Right Clean Form Panel --}}
+            <div class="flex flex-1 flex-col justify-between px-4 py-8 sm:px-8 xl:col-span-7 xl:px-16">
+                <div class="flex items-center justify-end">
+                    <x-language-switcher variant="light" />
                 </div>
 
-                {{-- Right Clean Form Panel --}}
-                <div class="my-10 flex min-h-[85vh] flex-col justify-center xl:my-0 xl:min-h-screen">
-                    <div class="mx-auto w-full max-w-md rounded-md bg-white px-6 py-8 shadow-md xl:ml-20 xl:bg-transparent xl:p-0 xl:shadow-none">
-                        <div class="mb-4 flex items-center justify-between gap-2">
-                            <div class="flex items-center gap-2.5 xl:hidden">
-                                <img src="{{ asset('images/sadaco-logo.jpg') }}" alt="SADACO Logo" class="h-10 w-10 rounded-full object-cover">
-                                <span class="text-base font-medium text-[#064e3b]">SADACO Credit DSS</span>
-                            </div>
-                            <div class="ml-auto">
-                                <x-language-switcher variant="light" />
-                            </div>
+                <div class="my-auto py-6">
+                    <div class="mx-auto w-full max-w-md rounded-xl bg-white px-6 py-8 shadow-xl xl:bg-transparent xl:p-0 xl:shadow-none">
+                        <div class="mb-5 flex flex-col items-center gap-2 xl:hidden">
+                            <img src="{{ asset('images/sadaco-logo.jpg') }}" alt="SADACO Logo" class="h-16 w-16 rounded-full bg-white p-1 object-cover shadow-md">
+                            <span class="text-base font-bold tracking-wider text-[#064e3b]">SADACO</span>
                         </div>
 
-                        <h1 class="text-center text-2xl font-bold text-slate-800 xl:text-left xl:text-3xl">{{ __('Sign In') }}</h1>
-                        <p class="mt-2 text-center text-sm text-slate-500 xl:text-left">
+                        <h1 class="text-center text-2xl font-bold text-slate-900 xl:text-left xl:text-3xl">{{ __('Sign In') }}</h1>
+                        <p class="mt-1.5 text-center text-xs text-slate-500 sm:text-sm xl:text-left">
                             {{ __('Super Admin, Admin, Member, Non-Member & Machine Operator Portal') }}
                         </p>
 
@@ -61,14 +67,14 @@
                                 <label for="email" class="sr-only">{{ __('Email') }}</label>
                                 <input id="email" name="email" type="email" value="{{ old('email') }}" required autocomplete="email"
                                        placeholder="{{ __('Email') }}"
-                                       class="enigma-input py-3 px-4">
+                                       class="sadaco-auth-input">
                             </div>
 
                             <div class="relative">
                                 <label for="password" class="sr-only">{{ __('Password') }}</label>
                                 <input id="password" name="password" type="password" required autocomplete="current-password"
                                        placeholder="{{ __('Password') }}"
-                                       class="enigma-input py-3 pl-4 pr-11">
+                                       class="sadaco-auth-input pr-11">
                                 <button type="button"
                                         data-password-toggle="password"
                                         aria-label="{{ __('Show password') }}"
@@ -101,11 +107,15 @@
                             </div>
                         </form>
 
-                        <p class="mt-10 text-center text-xs text-slate-500 xl:text-left">
+                        <p class="mt-8 text-center text-xs text-slate-500 xl:text-left">
                             San Agustin DAVSUR Agriculture Cooperative &middot; Digos City, Davao del Sur
                         </p>
                     </div>
                 </div>
+
+                <p class="text-center text-[11px] text-white/80 xl:text-right xl:text-slate-400">
+                    &copy;{{ now()->format('Y') }} SADACO. All Rights Reserved.
+                </p>
             </div>
         </div>
     </div>

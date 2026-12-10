@@ -202,49 +202,64 @@
     box-shadow: 0px 8px 24px #00000012;
 }
 
-/* ===== Enigma Split-Curve Auth Layout ===== */
-.enigma-login {
+/* ===== SADACO Curved Photo Split-Screen Auth Layout ===== */
+.sadaco-auth-shell {
     position: relative;
     min-height: 100vh;
     overflow: hidden;
     background-color: #ffffff;
 }
 
-.enigma-login::before {
-    content: "";
+.sadaco-auth-curve {
     position: absolute;
-    top: -28%;
-    bottom: -15%;
-    left: -13%;
-    width: 57%;
-    transform: rotate(-4deg);
-    background-color: rgb(6 78 59 / 0.18);
-    border-radius: 100%;
+    inset: 0 auto 0 0;
+    width: 46%;
+    clip-path: ellipse(100% 82% at 0% 50%);
+    overflow: hidden;
     pointer-events: none;
+    z-index: 1;
 }
 
-.enigma-login::after {
-    content: "";
+.sadaco-auth-curve__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+}
+
+.sadaco-auth-curve__scrim {
     position: absolute;
-    top: -20%;
-    bottom: -12%;
-    left: -13%;
-    width: 57%;
-    transform: rotate(-4deg);
-    background-color: #064e3b;
-    border-radius: 100%;
-    pointer-events: none;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgb(10 74 92 / 0.42) 0%,
+        rgb(11 86 92 / 0.24) 44%,
+        rgb(6 46 39 / 0.72) 100%
+    );
 }
 
 @media (max-width: 1279px) {
-    .enigma-login {
-        background-color: #064e3b;
+    .sadaco-auth-shell {
+        background-color: #0b4a56;
     }
 
-    .enigma-login::before,
-    .enigma-login::after {
-        display: none;
+    .sadaco-auth-curve {
+        width: 100%;
+        clip-path: none;
     }
+}
+
+/* Soft auth input styling matching clean Sign In mockup */
+.sadaco-auth-input {
+    @apply block w-full rounded-md border border-slate-200/80 bg-[#edf3fa] px-4 py-3 text-sm text-slate-800 transition placeholder:text-slate-400 focus:border-emerald-700/50 focus:bg-white focus:ring-2 focus:ring-emerald-900/10 focus:outline-none;
+}
+
+.sadaco-auth-input:-webkit-autofill,
+.sadaco-auth-input:-webkit-autofill:hover,
+.sadaco-auth-input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #edf3fa inset;
+    -webkit-text-fill-color: #1e293b;
+    transition: background-color 5000s ease-in-out 0s;
 }
 
 /* ===== Enigma Form Controls & Buttons ===== */

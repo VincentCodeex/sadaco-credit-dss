@@ -1,36 +1,51 @@
 <x-layouts.guest :title="__('Non-Member Account Registration')" :bare="true">
-    <div class="enigma-login px-4 py-6 sm:px-8">
-        <div class="relative z-10 mx-auto max-w-7xl">
-            <div class="block min-h-screen xl:grid xl:grid-cols-2 xl:gap-4">
-                {{-- Left Curved Primary Info Panel --}}
-                <div class="hidden min-h-screen flex-col xl:flex">
-                    <a href="{{ route('home') }}" class="flex items-center pt-5">
-                        <img src="{{ asset('images/sadaco-logo.jpg') }}" alt="SADACO Official Seal"
-                             class="h-10 w-10 rounded-full bg-white p-0.5 object-cover shadow-xs">
-                        <span class="ml-3 text-lg font-medium text-white">SADACO</span>
-                    </a>
+    <div class="sadaco-auth-shell">
+        {{-- Left Curved Agricultural Photo Panel --}}
+        <div class="sadaco-auth-curve" aria-hidden="true">
+            <img src="{{ asset('images/sadaco-auth-bg.jpg') }}" alt="" class="sadaco-auth-curve__img">
+            <div class="sadaco-auth-curve__scrim"></div>
+        </div>
 
-                    <div class="my-auto pr-16">
-                        <img src="{{ asset('images/sadaco-logo.jpg') }}" alt="SADACO Cooperative Seal"
-                             class="h-32 w-32 rounded-full bg-white p-1.5 shadow-xl ring-4 ring-white/15">
-                        <div class="mt-8 text-4xl font-medium leading-tight text-white">
-                            {{ __('Create your SADACO Non-Member account.') }}
-                        </div>
-                        <div class="mt-4 text-base text-white/75">
-                            {{ __('Book Pre- & Post-Harvest agricultural facilities or submit your cooperative membership application once activated by Admin.') }}
-                        </div>
-                    </div>
+        <div class="relative z-10 mx-auto flex min-h-screen max-w-7xl flex-col xl:grid xl:grid-cols-12">
+            {{-- Left Brand & Message Overlay --}}
+            <div class="hidden xl:col-span-5 xl:flex xl:flex-col xl:items-center xl:justify-between xl:px-10 xl:py-14 xl:text-center">
+                <a href="{{ route('home') }}" class="mt-6 flex flex-col items-center">
+                    <img src="{{ asset('images/sadaco-logo.jpg') }}" alt="SADACO Official Seal"
+                         class="h-44 w-44 rounded-full bg-white p-1.5 object-cover shadow-2xl ring-4 ring-white/25">
+                    <span class="mt-5 text-3xl font-bold tracking-[0.24em] text-white drop-shadow-sm">SADACO</span>
+                    <span class="mt-1 text-sm font-medium text-white/90 drop-shadow-xs">
+                        San Agustin DAVSUR Agriculture Cooperative
+                    </span>
+                </a>
+
+                <div class="mb-6 max-w-sm rounded-xl bg-slate-950/35 px-5 py-4 text-left backdrop-blur-[2px] ring-1 ring-white/10">
+                    <h2 class="text-2xl font-semibold leading-snug text-white drop-shadow-xs">
+                        {{ __('Create your SADACO Non-Member account.') }}
+                    </h2>
+                    <p class="mt-2 text-xs leading-relaxed text-white/85">
+                        {{ __('Book Pre- & Post-Harvest agricultural facilities or submit your cooperative membership application once activated by Admin.') }}
+                    </p>
+                    <p class="mt-2.5 text-[11px] font-semibold tracking-widest uppercase text-amber-300">
+                        One Vision, One Belief, One Feeling
+                    </p>
+                </div>
+            </div>
+
+            {{-- Right Registration Form Panel --}}
+            <div class="flex flex-1 flex-col justify-between px-4 py-8 sm:px-8 xl:col-span-7 xl:px-16">
+                <div class="flex items-center justify-end">
+                    <x-language-switcher variant="light" />
                 </div>
 
-                {{-- Right Registration Form --}}
-                <div class="my-8 flex min-h-[85vh] flex-col justify-center xl:my-0 xl:min-h-screen">
-                    <div class="mx-auto w-full max-w-md rounded-md bg-white px-6 py-8 shadow-md xl:ml-20 xl:bg-transparent xl:p-0 xl:shadow-none">
-                        <div class="mb-4 flex items-center justify-end">
-                            <x-language-switcher variant="light" />
+                <div class="my-auto py-4">
+                    <div class="mx-auto w-full max-w-md rounded-xl bg-white px-6 py-8 shadow-xl xl:bg-transparent xl:p-0 xl:shadow-none">
+                        <div class="mb-5 flex flex-col items-center gap-2 xl:hidden">
+                            <img src="{{ asset('images/sadaco-logo.jpg') }}" alt="SADACO Logo" class="h-14 w-14 rounded-full bg-white p-1 object-cover shadow-md">
+                            <span class="text-base font-bold tracking-wider text-[#064e3b]">SADACO</span>
                         </div>
 
-                        <h1 class="text-center text-2xl font-bold text-slate-800 xl:text-left xl:text-3xl">{{ __('Non-Member Account Registration') }}</h1>
-                        <p class="mt-2 text-center text-xs text-slate-500 xl:text-left">
+                        <h1 class="text-center text-2xl font-bold text-slate-900 xl:text-left xl:text-3xl">{{ __('Non-Member Account Registration') }}</h1>
+                        <p class="mt-1.5 text-center text-xs text-slate-500 xl:text-left">
                             {{ __('Submit your account for SADACO Admin approval.') }}
                         </p>
 
@@ -47,18 +62,18 @@
                         <form method="POST" action="{{ route('register.store') }}" class="mt-6 space-y-3.5">
                             @csrf
                             <input id="name" name="name" type="text" value="{{ old('name') }}" required autocomplete="name"
-                                   placeholder="{{ __('Full Name') }}" class="enigma-input py-2.5 px-4">
+                                   placeholder="{{ __('Full Name') }}" class="sadaco-auth-input py-2.5">
 
                             <input id="email" name="email" type="email" value="{{ old('email') }}" required autocomplete="email"
-                                   placeholder="{{ __('Email Address') }}" class="enigma-input py-2.5 px-4">
+                                   placeholder="{{ __('Email Address') }}" class="sadaco-auth-input py-2.5">
 
                             <input id="phone" name="phone" type="text" value="{{ old('phone') }}" required
-                                   placeholder="{{ __('Mobile Number (09XXXXXXXXX)') }}" class="enigma-input py-2.5 px-4">
+                                   placeholder="{{ __('Mobile Number (09XXXXXXXXX)') }}" class="sadaco-auth-input py-2.5">
 
                             <div class="grid gap-3 sm:grid-cols-2">
                                 <div class="relative">
                                     <input id="password" name="password" type="password" required autocomplete="new-password"
-                                           placeholder="{{ __('Password (8+ chars)') }}" class="enigma-input py-2.5 pl-4 pr-10">
+                                           placeholder="{{ __('Password (8+ chars)') }}" class="sadaco-auth-input py-2.5 pr-10">
                                     <button type="button"
                                             data-password-toggle="password"
                                             aria-label="{{ __('Show password') }}"
@@ -75,7 +90,7 @@
 
                                 <div class="relative">
                                     <input id="password_confirmation" name="password_confirmation" type="password" required autocomplete="new-password"
-                                           placeholder="{{ __('Confirm Password') }}" class="enigma-input py-2.5 pl-4 pr-10">
+                                           placeholder="{{ __('Confirm Password') }}" class="sadaco-auth-input py-2.5 pr-10">
                                     <button type="button"
                                             data-password-toggle="password_confirmation"
                                             aria-label="{{ __('Show password') }}"
@@ -110,6 +125,10 @@
                         </form>
                     </div>
                 </div>
+
+                <p class="text-center text-[11px] text-white/80 xl:text-right xl:text-slate-400">
+                    &copy;{{ now()->format('Y') }} SADACO. All Rights Reserved.
+                </p>
             </div>
         </div>
     </div>
