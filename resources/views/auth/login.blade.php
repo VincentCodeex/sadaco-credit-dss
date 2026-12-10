@@ -1,4 +1,4 @@
-<x-layouts.guest title="Sign In" :bare="true">
+<x-layouts.guest :title="__('Sign In')" :bare="true">
     <div class="enigma-login px-4 py-6 sm:px-8">
         <div class="relative z-10 mx-auto max-w-7xl">
             <div class="block min-h-screen xl:grid xl:grid-cols-2 xl:gap-4">
@@ -14,7 +14,7 @@
                         <img src="{{ asset('images/sadaco-logo.jpg') }}" alt="SADACO Cooperative Seal"
                              class="h-36 w-36 rounded-full bg-white p-1.5 shadow-xl ring-4 ring-white/15">
                         <div class="mt-8 text-4xl font-medium leading-tight text-white">
-                            A few more clicks to <br> sign in to your portal.
+                            {{ __('A few more clicks to sign in to your portal.') }}
                         </div>
                         <div class="mt-4 text-base text-white/75">
                             San Agustin DAVSUR Agriculture Cooperative — Lending Decision Support (XGBoost + SHAP) &amp; Agricultural Facilities System.
@@ -26,20 +26,25 @@
                 </div>
 
                 {{-- Right Clean Form Panel --}}
-                <div class="my-10 flex min-h-[85vh] items-center xl:my-0 xl:min-h-screen">
+                <div class="my-10 flex min-h-[85vh] flex-col justify-center xl:my-0 xl:min-h-screen">
                     <div class="mx-auto w-full max-w-md rounded-md bg-white px-6 py-8 shadow-md xl:ml-20 xl:bg-transparent xl:p-0 xl:shadow-none">
-                        <div class="mb-5 flex items-center justify-center gap-3 xl:hidden">
-                            <img src="{{ asset('images/sadaco-logo.jpg') }}" alt="SADACO Logo" class="h-11 w-11 rounded-full object-cover">
-                            <span class="text-lg font-medium text-[#064e3b]">SADACO Credit DSS</span>
+                        <div class="mb-4 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5 xl:hidden">
+                                <img src="{{ asset('images/sadaco-logo.jpg') }}" alt="SADACO Logo" class="h-10 w-10 rounded-full object-cover">
+                                <span class="text-base font-medium text-[#064e3b]">SADACO Credit DSS</span>
+                            </div>
+                            <div class="ml-auto">
+                                <x-language-switcher variant="light" />
+                            </div>
                         </div>
 
-                        <h1 class="text-center text-2xl font-bold text-slate-800 xl:text-left xl:text-3xl">Sign In</h1>
+                        <h1 class="text-center text-2xl font-bold text-slate-800 xl:text-left xl:text-3xl">{{ __('Sign In') }}</h1>
                         <p class="mt-2 text-center text-sm text-slate-500 xl:text-left">
-                            Super Admin, Admin, Member, Non-Member &amp; Machine Operator Portal
+                            {{ __('Super Admin, Admin, Member, Non-Member & Machine Operator Portal') }}
                         </p>
 
                         @if (session('status'))
-                            <div class="mt-5 rounded-md border border-teal-200 bg-teal-50 px-3.5 py-2.5 text-xs text-teal-900">
+                            <div class="mt-5 rounded-md border border-teal-200 bg-teal-50/80 px-3.5 py-2.5 text-xs text-teal-900">
                                 {{ session('status') }}
                             </div>
                         @endif
@@ -50,30 +55,48 @@
                             </div>
                         @endif
 
-                        <form method="POST" action="{{ route('login.attempt') }}" class="mt-7">
+                        <form method="POST" action="{{ route('login.attempt') }}" class="mt-6 space-y-4">
                             @csrf
-                            <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus autocomplete="email"
-                                   placeholder="Email"
-                                   class="enigma-input py-3 px-4">
-
-                            <input id="password" name="password" type="password" required autocomplete="current-password"
-                                   placeholder="Password"
-                                   class="enigma-input mt-4 py-3 px-4">
-
-                            <div class="mt-4 flex items-center justify-between text-xs text-slate-600 sm:text-sm">
-                                <label class="inline-flex cursor-pointer items-center gap-2 select-none">
-                                    <input type="checkbox" name="remember" class="rounded border-slate-300 text-[#064e3b] focus:ring-[#064e3b]">
-                                    <span>Remember me</span>
-                                </label>
-                                <a href="{{ route('home') }}" class="text-slate-500 hover:text-slate-800">Back to Home</a>
+                            <div>
+                                <label for="email" class="sr-only">{{ __('Email') }}</label>
+                                <input id="email" name="email" type="email" value="{{ old('email') }}" required autocomplete="email"
+                                       placeholder="{{ __('Email') }}"
+                                       class="enigma-input py-3 px-4">
                             </div>
 
-                            <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+                            <div class="relative">
+                                <label for="password" class="sr-only">{{ __('Password') }}</label>
+                                <input id="password" name="password" type="password" required autocomplete="current-password"
+                                       placeholder="{{ __('Password') }}"
+                                       class="enigma-input py-3 pl-4 pr-11">
+                                <button type="button"
+                                        data-password-toggle="password"
+                                        aria-label="{{ __('Show password') }}"
+                                        class="absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-400 transition hover:text-slate-600 focus:outline-none">
+                                    <svg data-eye-open class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                    </svg>
+                                    <svg data-eye-closed class="hidden h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <div class="flex items-center justify-between text-xs text-slate-600 sm:text-sm">
+                                <label class="inline-flex cursor-pointer items-center gap-2 select-none">
+                                    <input type="checkbox" name="remember" class="rounded border-slate-300 text-[#064e3b] focus:ring-[#064e3b]">
+                                    <span>{{ __('Remember me') }}</span>
+                                </label>
+                                <a href="{{ route('home') }}" class="text-slate-500 hover:text-slate-800">{{ __('Back to Home') }}</a>
+                            </div>
+
+                            <div class="pt-2 flex flex-col gap-3 sm:flex-row">
                                 <button type="submit" class="enigma-btn-primary w-full py-3 sm:w-36">
-                                    Login
+                                    {{ __('Login') }}
                                 </button>
                                 <a href="{{ route('register') }}" class="enigma-btn-outline w-full py-3 sm:w-36">
-                                    Register
+                                    {{ __('Register') }}
                                 </a>
                             </div>
                         </form>
@@ -86,4 +109,20 @@
             </div>
         </div>
     </div>
+
+    <script>
+        document.querySelectorAll('[data-password-toggle]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const input = document.getElementById(btn.getAttribute('data-password-toggle'));
+                if (!input) return;
+                const showing = input.type === 'text';
+                input.type = showing ? 'password' : 'text';
+                btn.setAttribute('aria-label', showing ? @json(__('Show password')) : @json(__('Hide password')));
+                const openIcon = btn.querySelector('[data-eye-open]');
+                const closedIcon = btn.querySelector('[data-eye-closed]');
+                if (openIcon) openIcon.classList.toggle('hidden', !showing);
+                if (closedIcon) closedIcon.classList.toggle('hidden', showing);
+            });
+        });
+    </script>
 </x-layouts.guest>

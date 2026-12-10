@@ -15,23 +15,32 @@
 @endphp
 
 <div class="enigma-box mb-6 p-5">
-    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+    <div class="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3">
         <div>
-            <h2 class="text-sm font-medium text-slate-800">14-Day Facility Availability Schedule</h2>
-            <p class="text-xs text-slate-500">Live remaining daily capacity per facility ({{ $dates->first()->format('M d') }} &ndash; {{ $dates->last()->format('M d, Y') }})</p>
+            <h2 class="text-sm font-medium text-slate-800">{{ __('14-Day Facility Availability Schedule') }}</h2>
+            <p class="text-xs text-slate-500">{{ __('Live remaining daily capacity per facility') }} ({{ $dates->first()->format('M d') }} &ndash; {{ $dates->last()->format('M d, Y') }})</p>
         </div>
         <div class="flex items-center gap-3 text-[11px]">
-            <span class="inline-flex items-center gap-1 text-teal-700"><span class="h-2.5 w-2.5 rounded-xs bg-teal-600/20 ring-1 ring-teal-600/40"></span> Open</span>
-            <span class="inline-flex items-center gap-1 text-amber-700"><span class="h-2.5 w-2.5 rounded-xs bg-amber-500/20 ring-1 ring-amber-500/40"></span> Limited</span>
-            <span class="inline-flex items-center gap-1 text-red-700"><span class="h-2.5 w-2.5 rounded-xs bg-red-700/15 ring-1 ring-red-700/30"></span> Full / Maint.</span>
+            <span class="inline-flex items-center gap-1 text-teal-700"><span class="h-2.5 w-2.5 rounded-xs bg-teal-600/20 ring-1 ring-teal-600/40"></span> {{ __('Open') }}</span>
+            <span class="inline-flex items-center gap-1 text-amber-700"><span class="h-2.5 w-2.5 rounded-xs bg-amber-500/20 ring-1 ring-amber-500/40"></span> {{ __('Limited') }}</span>
+            <span class="inline-flex items-center gap-1 text-red-700"><span class="h-2.5 w-2.5 rounded-xs bg-red-700/15 ring-1 ring-red-700/30"></span> {{ __('Full / Maint.') }}</span>
         </div>
+    </div>
+
+    <div class="mt-3 flex items-start gap-2 rounded-md border border-emerald-200/70 bg-emerald-50/60 px-3 py-2 text-[11px] text-emerald-950">
+        <svg class="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#064e3b]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+        </svg>
+        <span>
+            {{ __('Numbers show remaining available slots out of total daily capacity (e.g., 4/4 = 4 slots open out of 4; 1/1 = 1 slot open out of 1; 0/4 = Full).') }}
+        </span>
     </div>
 
     <div class="mt-3 overflow-x-auto">
         <table class="min-w-full border-collapse text-center text-[11px]">
             <thead>
                 <tr class="border-b border-slate-200 bg-slate-50 text-slate-500">
-                    <th class="px-3 py-2 text-left font-medium">Facility</th>
+                    <th class="px-3 py-2 text-left font-medium">{{ __('Facility') }}</th>
                     @foreach ($dates as $date)
                         <th class="px-2 py-2 font-medium whitespace-nowrap">
                             <div>{{ $date->format('D') }}</div>
@@ -45,7 +54,7 @@
                     <tr>
                         <td class="px-3 py-2 text-left font-medium text-slate-800 whitespace-nowrap">
                             {{ $facility->name }}
-                            <span class="block text-[10px] font-normal text-slate-400">Cap: {{ $facility->daily_capacity }}/day</span>
+                            <span class="block text-[10px] font-normal text-slate-400">{{ $facility->daily_capacity }} {{ __('slots/day') }}</span>
                         </td>
                         @foreach ($dates as $date)
                             @php
@@ -58,9 +67,12 @@
                                     : ($booked > 0 ? 'bg-amber-500/15 text-amber-800' : 'bg-teal-600/10 text-teal-800');
                             @endphp
                             <td class="p-1">
-                                <span class="inline-block w-full rounded-xs px-1.5 py-1 font-mono font-medium {{ $cellClass }}"
-                                      title="{{ $isMaint ? ucfirst($facility->status) : "{$remaining} of {$cap} slot(s) open" }}">
-                                    {{ $isMaint ? 'N/A' : "{$remaining}/{$cap}" }}
+                                <span class="inline-flex w-full flex-col items-center rounded-xs px-1.5 py-1 font-mono font-medium leading-tight {{ $cellClass }}"
+                                      title="{{ $isMaint ? ucfirst($facility->status) : "{$remaining} of {$cap} slot(s) remaining" }}">
+                                    <span>{{ $isMaint ? 'N/A' : "{$remaining}/{$cap}" }}</span>
+                                    @unless ($isMaint)
+                                        <span class="font-sans text-[9px] font-normal opacity-80">{{ __('left') }}</span>
+                                    @endunless
                                 </span>
                             </td>
                         @endforeach

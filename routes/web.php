@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\Portal\AdminFacilityController;
 use App\Http\Controllers\Portal\AdminLivelihoodController;
 use App\Http\Controllers\Portal\AdminLoanController;
@@ -30,6 +31,9 @@ Route::get('/', function () {
         'facilities' => Facility::query()->orderBy('name')->get(),
     ]);
 })->name('home');
+
+Route::post('/locale', [LocaleController::class, 'update'])->name('locale.switch');
+Route::get('/locale/{locale}', [LocaleController::class, 'update'])->name('locale.set');
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');

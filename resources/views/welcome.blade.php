@@ -10,7 +10,7 @@
                             San Agustin DAVSUR Agriculture Cooperative &middot; Digos City, Davao del Sur
                         </p>
                         <h1 class="mt-1 text-2xl font-medium tracking-tight text-slate-900 sm:text-3xl">
-                            SADACO Credit Decision Support &amp; Facilities System
+                            {{ __('SADACO Credit Decision Support & Facilities System') }}
                         </h1>
                         <p class="mt-2 text-sm text-slate-500">
                             Membership processing, digital e-Passbooks, explainable XGBoost + SHAP credit risk decision support, and Pre- &amp; Post-Harvest machinery booking.
@@ -21,10 +21,10 @@
 
                 <div class="flex shrink-0 flex-wrap gap-2.5">
                     <a href="{{ route('login') }}" class="enigma-btn-primary px-5 py-2.5">
-                        Sign In to Portal
+                        {{ __('Sign In to Portal') }}
                     </a>
                     <a href="{{ route('register') }}" class="enigma-btn-outline px-5 py-2.5">
-                        Register as Non-Member
+                        {{ __('Register as Non-Member') }}
                     </a>
                 </div>
             </div>
@@ -37,7 +37,7 @@
             <div class="enigma-box p-5">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
                     <div>
-                        <h2 class="text-base font-medium text-slate-800">Member Loan Programs</h2>
+                        <h2 class="text-base font-medium text-slate-800">{{ __('Member Loan Programs') }}</h2>
                         <p class="text-xs text-slate-500">Decision-supported by XGBoost &amp; SHAP (final decision by Admin)</p>
                     </div>
                     <span class="rounded-md bg-teal-600/10 px-2.5 py-1 text-xs font-medium text-teal-700">
@@ -69,7 +69,7 @@
             <div class="enigma-box p-5">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
                     <div>
-                        <h2 class="text-base font-medium text-slate-800">Pre- &amp; Post-Harvest Facilities</h2>
+                        <h2 class="text-base font-medium text-slate-800">{{ __('Pre- & Post-Harvest Facilities') }}</h2>
                         <p class="text-xs text-slate-500">Available for booking by verified Members and approved Non-Members</p>
                     </div>
                     <span class="rounded-md bg-amber-500/15 px-2.5 py-1 text-xs font-medium text-amber-800">

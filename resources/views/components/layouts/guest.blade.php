@@ -28,17 +28,18 @@
                 </a>
 
                 <nav class="flex items-center gap-2.5">
+                    <x-language-switcher variant="dark" />
                     @auth
                         <a href="{{ \App\Support\PortalNavigation::homeRouteFor(auth()->user()) }}"
                            class="rounded-md bg-white px-4 py-2 text-xs font-medium text-[#064e3b] shadow-xs hover:bg-slate-100">
-                            Open Portal
+                            {{ __('Open Portal') }}
                         </a>
                     @else
                         <a href="{{ route('login') }}" class="rounded-md px-3.5 py-2 text-xs font-medium text-white/90 hover:bg-white/10">
-                            Sign In
+                            {{ __('Sign In') }}
                         </a>
                         <a href="{{ route('register') }}" class="rounded-md bg-white px-4 py-2 text-xs font-medium text-[#064e3b] shadow-xs hover:bg-slate-100">
-                            Register
+                            {{ __('Register') }}
                         </a>
                     @endauth
                 </nav>
@@ -54,5 +55,16 @@
             <p class="mt-1">Integrated Credit Decision Support System (XGBoost + SHAP) &amp; Pre-/Post-Harvest Facilities Management</p>
         </footer>
     @endif
+
+    <script>
+        document.addEventListener('click', function (e) {
+            document.querySelectorAll('[data-lang-switcher]').forEach(function (el) {
+                if (!el.contains(e.target)) {
+                    const menu = el.querySelector('div[id^="lang-menu-"]');
+                    if (menu) menu.classList.add('hidden');
+                }
+            });
+        });
+    </script>
 </body>
 </html>
