@@ -27,7 +27,11 @@ class AdminMembershipController extends Controller
 {
     public function approveRegistration(Request $request, User $user): RedirectResponse
     {
-        abort_unless($user->role === UserRole::NonMember, 422, 'Only Non-Member accounts can be approved here.');
+        abort_unless(
+            in_array($user->role, [UserRole::NonMember, UserRole::Member], true),
+            422,
+            'Only Member or Non-Member accounts can be approved here.'
+        );
 
         /** @var User $admin */
         $admin = $request->user();
@@ -39,20 +43,42 @@ class AdminMembershipController extends Controller
             'rejection_reason' => null,
         ]);
 
+        if ($user->role === UserRole::Member) {
+            MemberProfile::query()->firstOrCreate(
+                ['user_id' => $user->id],
+                [
+                    'member_code' => 'SADACO-'.now()->year.'-'.str_pad((string) $user->id, 4, '0', STR_PAD_LEFT),
+                    'joined_at' => now(),
+                ]
+            );
+        }
+
+        $roleLabel = $user->role->label();
+        $message = $user->role === UserRole::Member
+            ? 'Your SADACO Member account has been approved and activated. You may now access your e-Passbook, loan services, and facility bookings.'
+            : 'Your SADACO Non-Member account has been approved and activated. You may now book facilities or apply for membership.';
+
         $user->notify(new SadacoNotification(
             'Account Approved',
-            'Your SADACO Non-Member account has been approved and activated. You may now book facilities or apply for membership.',
+            $message,
             'registration',
         ));
 
-        AuditLogger::record('admin.non_member.approved', $admin, $user, null, ['account_status' => 'active'], $request);
+        AuditLogger::record('admin.registration.approved', $admin, $user, null, [
+            'role' => $user->role->value,
+            'account_status' => 'active',
+        ], $request);
 
-        return back()->with('status', "Approved and activated Non-Member account for {$user->name}.");
+        return back()->with('status', "Approved and activated {$roleLabel} account for {$user->name}.");
     }
 
     public function rejectRegistration(Request $request, User $user): RedirectResponse
     {
-        abort_unless($user->role === UserRole::NonMember, 422, 'Only Non-Member accounts can be rejected here.');
+        abort_unless(
+            in_array($user->role, [UserRole::NonMember, UserRole::Member], true),
+            422,
+            'Only Member or Non-Member accounts can be rejected here.'
+        );
 
         $validated = $request->validate([
             'rejection_reason' => ['required', 'string', 'max:500'],
@@ -60,6 +86,7 @@ class AdminMembershipController extends Controller
 
         /** @var User $admin */
         $admin = $request->user();
+        $roleLabel = $user->role->label();
 
         $user->update([
             'account_status' => AccountStatus::Rejected,
@@ -68,16 +95,17 @@ class AdminMembershipController extends Controller
 
         $user->notify(new SadacoNotification(
             'Registration Rejected',
-            'Your Non-Member registration was not approved. Reason: '.$validated['rejection_reason'],
+            "Your {$roleLabel} registration was not approved. Reason: ".$validated['rejection_reason'],
             'registration',
         ));
 
-        AuditLogger::record('admin.non_member.rejected', $admin, $user, null, [
+        AuditLogger::record('admin.registration.rejected', $admin, $user, null, [
+            'role' => $user->role->value,
             'account_status' => 'rejected',
             'reason' => $validated['rejection_reason'],
         ], $request);
 
-        return back()->with('status', "Rejected Non-Member registration for {$user->name}.");
+        return back()->with('status', "Rejected {$roleLabel} registration for {$user->name}.");
     }
 
     public function storePmesSchedule(Request $request): RedirectResponse

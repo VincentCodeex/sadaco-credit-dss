@@ -8,6 +8,7 @@
     --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --color-primary: #064e3b;
     --color-primary-light: #047857;
+    --color-harvest: #d97706;
     --color-secondary: #e2e8f0;
     --color-success: #0d9488;
     --color-warning: #f59e0b;
@@ -17,154 +18,76 @@
 
 @layer base {
     html {
-        background-color: #eef2f6;
+        background-color: #f4f6f4;
         font-family: var(--font-sans);
+        overflow-x: clip;
     }
 
     body {
-        @apply antialiased overflow-x-hidden text-sm text-slate-800;
-        background-color: #f4f6f8;
+        @apply antialiased text-sm text-slate-800;
+        background-color: #f4f6f4;
+        overflow-x: clip;
     }
 }
 
-/* ===== Enigma Boxed Floating Top Bar ===== */
-.enigma-top-bar {
-    position: fixed;
+/* ===== Zoom-Proof Sticky Portal Top Bar ===== */
+.sadaco-topbar {
+    position: sticky;
     top: 0;
-    left: 0;
-    right: 0;
-    height: 65px;
-    z-index: 51;
-    padding: 40px 40px 0 40px;
-    background: linear-gradient(to bottom, #f1f5f9 45%, transparent 100%);
+    z-index: 50;
+    background: linear-gradient(90deg, #053e2f 0%, #064e3b 55%, #065f46 100%);
+    border-bottom: 1px solid rgb(255 255 255 / 0.1);
+    box-shadow: 0 2px 10px rgb(6 78 59 / 0.14);
 }
 
-.enigma-top-bar::before {
-    content: "";
-    position: absolute;
-    height: 65px;
-    inset: 0;
-    top: 0;
-    margin: 12px 28px 0 28px;
-    background-color: rgb(6 78 59 / 0.28);
-    border-radius: 0.75rem;
-    pointer-events: none;
-}
-
-.enigma-top-bar::after {
-    content: "";
-    position: absolute;
-    height: 65px;
-    inset: 0;
-    top: 0;
-    margin: 20px 12px 0 12px;
-    background-color: #064e3b;
-    border-radius: 0.75rem;
-    box-shadow: 0 4px 14px rgb(15 23 42 / 0.14);
-    pointer-events: none;
-}
-
-.enigma-top-bar__inner {
-    position: relative;
-    z-index: 10;
-    height: 65px;
-    margin-top: -20px;
-    display: flex;
-    align-items: center;
-}
-
-@media (max-width: 767px) {
-    .enigma-top-bar {
-        position: sticky;
-        height: 64px;
-        padding: 0 16px;
-        background: #064e3b;
-        border-bottom: 1px solid rgb(255 255 255 / 0.08);
-    }
-
-    .enigma-top-bar::before,
-    .enigma-top-bar::after {
-        display: none;
-    }
-
-    .enigma-top-bar__inner {
-        height: 64px;
-        margin-top: 0;
-    }
-}
-
-/* ===== Enigma Light Side Navigation with Active Chevron Notch ===== */
-.enigma-side-nav {
-    width: 260px;
+/* ===== Zoom-Proof Fluid Sidebar Navigation ===== */
+.sadaco-sidebar {
+    width: clamp(14.5rem, 18vw, 16.5rem);
     flex-shrink: 0;
-    padding: 112px 20px 48px 20px;
-    background-color: #e2e8f0;
-    min-height: 100vh;
-    position: relative;
-    z-index: 40;
+    background-color: #ffffff;
+    border-right: 1px solid #e2e8f0;
+    min-height: calc(100vh - 4rem);
 }
 
-.enigma-side-menu {
-    height: 48px;
+.sadaco-nav-item {
     display: flex;
     align-items: center;
-    padding-left: 18px;
-    padding-right: 14px;
-    margin-bottom: 4px;
-    border-radius: 0.75rem;
+    gap: 0.75rem;
+    padding: 0.65rem 0.875rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
     color: #475569;
-    font-weight: 400;
-    position: relative;
+    font-weight: 500;
     transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.enigma-side-menu:hover:not(.enigma-side-menu--active) {
-    background-color: #f1f5f9;
+.sadaco-nav-item:hover:not(.sadaco-nav-item--active) {
+    background-color: #f1f5f3;
     color: #0f172a;
-    border-bottom: 3px solid rgb(0 0 0 / 0.06);
 }
 
-.enigma-side-menu--active {
-    background-color: #f1f5f9;
+.sadaco-nav-item--active {
+    background-color: #ecfdf5;
     color: #064e3b;
-    font-weight: 500;
-    border-bottom: 3px solid rgb(0 0 0 / 0.08);
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 #064e3b;
 }
 
-.enigma-side-menu--active::after {
-    content: "";
-    width: 20px;
-    height: 76px;
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    right: -20px;
-    margin: auto 0;
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='80' viewBox='0 0 20 122.1'%3E%3Cpath d='M16.038 122H16v-2.213a95.805 95.805 0 00-2.886-20.735 94.894 94.894 0 00-7.783-20.434A39.039 39.039 0 010 61.051a39.035 39.035 0 015.331-17.567 94.9 94.9 0 007.783-20.435A95.746 95.746 0 0016 2.314V0h4v122h-3.961v.1l-.001-.1z' fill='%23f1f5f9'/%3E%3C/svg%3E");
-}
-
-/* ===== Enigma Content Canvas ===== */
+/* ===== Main Content Canvas (Adapts gracefully at 80%–200% zoom) ===== */
 .enigma-content {
-    flex: 1;
+    flex: 1 1 0%;
     min-width: 0;
-    min-height: 100vh;
-    background-color: #f1f5f9;
-    padding: 108px 28px 40px 28px;
+    width: 100%;
+    background-color: #f4f6f4;
+    padding: clamp(1rem, 2.2vw, 2rem);
 }
 
-@media (max-width: 767px) {
-    .enigma-content {
-        padding: 20px 16px 36px 16px;
-    }
-}
-
-/* ===== Clean Surface & Enterprise KPI Cards ===== */
+/* ===== Clean Surfaces & Enterprise KPI Cards ===== */
 .enigma-box {
     background-color: #ffffff;
-    border-radius: 0.5rem;
-    box-shadow: 0 1px 3px rgb(15 23 42 / 0.04);
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px rgb(15 23 42 / 0.05);
     border: 1px solid rgb(226 232 240 / 0.9);
 }
 
@@ -174,30 +97,30 @@
 
 .enigma-report-box__card {
     background-color: #ffffff;
-    border-radius: 0.5rem;
-    box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px rgb(15 23 42 / 0.05);
     border: 1px solid rgb(226 232 240 / 0.9);
     transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .enigma-report-box:hover .enigma-report-box__card {
-    border-color: rgb(203 213 225);
-    box-shadow: 0 4px 12px rgb(15 23 42 / 0.06);
+    border-color: rgb(167 243 208);
+    box-shadow: 0 6px 16px rgb(6 78 59 / 0.07);
 }
 
-/* ===== SADACO Curved Photo Split-Screen Auth Layout ===== */
+/* ===== Zoom-Proof Split-Screen Curved Photo Auth Layout ===== */
 .sadaco-auth-shell {
     position: relative;
     min-height: 100vh;
-    overflow: hidden;
+    overflow-x: clip;
     background-color: #ffffff;
 }
 
 .sadaco-auth-curve {
     position: absolute;
     inset: 0 auto 0 0;
-    width: 46%;
-    clip-path: ellipse(100% 82% at 0% 50%);
+    width: 45%;
+    clip-path: ellipse(100% 84% at 0% 50%);
     overflow: hidden;
     pointer-events: none;
     z-index: 1;
@@ -215,15 +138,15 @@
     inset: 0;
     background: linear-gradient(
         180deg,
-        rgb(10 74 92 / 0.42) 0%,
-        rgb(11 86 92 / 0.24) 44%,
-        rgb(6 46 39 / 0.72) 100%
+        rgb(6 68 82 / 0.52) 0%,
+        rgb(6 78 59 / 0.34) 48%,
+        rgb(4 38 32 / 0.78) 100%
     );
 }
 
-@media (max-width: 1279px) {
+@media (max-width: 1023px) {
     .sadaco-auth-shell {
-        background-color: #0b4a56;
+        background-color: #064e3b;
     }
 
     .sadaco-auth-curve {
@@ -232,45 +155,40 @@
     }
 }
 
-/* Soft auth input styling matching clean Sign In mockup */
+/* ===== Form Controls & Buttons ===== */
 .sadaco-auth-input {
-    @apply block w-full rounded-md border border-slate-200/80 bg-[#edf3fa] px-4 py-3 text-sm text-slate-800 transition placeholder:text-slate-400 focus:border-emerald-700/50 focus:bg-white focus:ring-2 focus:ring-emerald-900/10 focus:outline-none;
+    @apply block w-full rounded-lg border border-slate-200 bg-[#f0f5fa] px-4 py-3 text-sm text-slate-900 transition placeholder:text-slate-400 focus:border-emerald-700 focus:bg-white focus:ring-2 focus:ring-emerald-900/15 focus:outline-none;
 }
 
 .sadaco-auth-input:-webkit-autofill,
 .sadaco-auth-input:-webkit-autofill:hover,
 .sadaco-auth-input:-webkit-autofill:focus {
-    -webkit-box-shadow: 0 0 0 1000px #edf3fa inset;
-    -webkit-text-fill-color: #1e293b;
+    -webkit-box-shadow: 0 0 0 1000px #f0f5fa inset;
+    -webkit-text-fill-color: #0f172a;
     transition: background-color 5000s ease-in-out 0s;
 }
 
-/* ===== Enigma Form Controls & Buttons ===== */
 .enigma-input {
-    @apply block w-full rounded-md border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-800 shadow-2xs transition placeholder:text-slate-400 focus:border-slate-300 focus:bg-white focus:ring-2 focus:ring-emerald-900/10 focus:outline-none;
-}
-
-.enigma-input:-webkit-autofill,
-.enigma-input:-webkit-autofill:hover,
-.enigma-input:-webkit-autofill:focus {
-    -webkit-box-shadow: 0 0 0 1000px #f1f5f9 inset;
-    -webkit-text-fill-color: #1e293b;
-    transition: background-color 5000s ease-in-out 0s;
+    @apply block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 shadow-2xs transition placeholder:text-slate-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-900/15 focus:outline-none;
 }
 
 .enigma-btn-primary {
-    @apply inline-flex items-center justify-center rounded-md bg-[#064e3b] px-4 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-[#065f46];
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#064e3b] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#065f46] focus:ring-2 focus:ring-emerald-900/25 focus:outline-none;
 }
 
 .enigma-btn-outline {
-    @apply inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus:ring-2 focus:ring-slate-300/60 focus:outline-none;
 }
 
-/* Subtle Enigma entrance animation */
+.sadaco-btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-amber-400 px-5 py-2.5 text-sm font-semibold text-emerald-950 shadow-xs transition hover:bg-amber-300 focus:ring-2 focus:ring-amber-300/60 focus:outline-none;
+}
+
+/* Subtle entrance animation */
 @keyframes enigma-intro-y {
     from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(8px);
     }
     to {
         opacity: 1;
@@ -279,13 +197,13 @@
 }
 
 .intro-y {
-    animation: enigma-intro-y 0.35s ease-out both;
+    animation: enigma-intro-y 0.28s ease-out both;
 }
 
-/* Harmonize all portal cards, inputs, tables, and buttons cleanly */
+/* Harmonize all portal cards, inputs, tables, and responsive overflow cleanly */
 .enigma-content .rounded-2xl {
-    border-radius: 0.5rem;
-    box-shadow: 0 1px 3px rgb(15 23 42 / 0.04);
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px rgb(15 23 42 / 0.05);
     border-color: rgb(226 232 240 / 0.9);
 }
 
@@ -293,14 +211,18 @@
     border-radius: 0.5rem;
 }
 
+.enigma-content table {
+    width: 100%;
+}
+
 .enigma-content thead {
-    background-color: #f8fafc;
+    background-color: #f8faf8;
 }
 
 .enigma-content th {
     font-weight: 600;
     letter-spacing: 0.03em;
-    color: #64748b;
+    color: #475569;
 }
 
 .enigma-content tbody tr {
@@ -308,7 +230,7 @@
 }
 
 .enigma-content tbody tr:hover {
-    background-color: #f8fafc;
+    background-color: #f8faf9;
 }
 
 .enigma-content input[type="text"],
@@ -319,6 +241,7 @@
 .enigma-content input[type="password"],
 .enigma-content select,
 .enigma-content textarea {
+    max-width: 100%;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -331,7 +254,6 @@
 .enigma-content select:focus,
 .enigma-content textarea:focus {
     border-color: #065f46;
-    box-shadow: 0 0 0 3px rgb(6 78 59 / 0.1);
+    box-shadow: 0 0 0 3px rgb(6 78 59 / 0.12);
     outline: none;
 }
-

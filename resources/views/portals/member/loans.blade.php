@@ -88,7 +88,8 @@
                             <span>{{ __('Attach File') }}</span>
                         </label>
                         <input id="loan-commitment-file" type="file" name="commitment_file" accept=".pdf,.jpg,.jpeg,.png" class="sr-only"
-                               onchange="document.getElementById('loan-commitment-file-name').textContent = this.files[0] ? this.files[0].name : @json(__('No file selected yet'));">
+                               data-file-target="loan-commitment-file-name"
+                               data-empty-label="{{ __('No file selected yet') }}">
                         <span id="loan-commitment-file-name" class="text-xs text-amber-900/75">{{ __('No file selected yet') }}</span>
                     </div>
                 </div>
@@ -105,7 +106,8 @@
                         <span>{{ __('Attach Files') }}</span>
                     </label>
                     <input id="loan-supporting-docs" type="file" name="documents[]" multiple accept=".pdf,.jpg,.jpeg,.png" class="sr-only"
-                           onchange="const out = document.getElementById('loan-supporting-docs-name'); out.textContent = this.files.length ? Array.from(this.files).map(f => f.name).join(', ') : @json(__('No file selected yet'));">
+                           data-file-target="loan-supporting-docs-name"
+                           data-empty-label="{{ __('No file selected yet') }}">
                     <span id="loan-supporting-docs-name" class="text-xs text-slate-500">{{ __('No file selected yet') }}</span>
                 </div>
             </div>

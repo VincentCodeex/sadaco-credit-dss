@@ -33,7 +33,8 @@
                         <span>{{ __('Attach File') }}</span>
                     </label>
                     <input id="dss-csv-upload" type="file" name="dataset_csv" accept=".csv,.txt" required class="sr-only"
-                           onchange="document.getElementById('dss-csv-name').textContent = this.files[0] ? this.files[0].name : @json(__('No file selected yet'));">
+                           data-file-target="dss-csv-name"
+                           data-empty-label="{{ __('No file selected yet') }}">
                     <span id="dss-csv-name" class="truncate text-xs text-slate-500">{{ __('No file selected yet') }}</span>
                 </div>
                 <button type="submit" class="w-full rounded-xl bg-emerald-700 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-800">

@@ -40,7 +40,7 @@ class PortalNavigation
             ],
             UserRole::Admin => [
                 ['label' => 'Operations Dashboard', 'route' => 'admin.dashboard', 'pattern' => 'admin.dashboard', 'icon' => 'home'],
-                ['label' => 'Non-Member Approvals', 'route' => 'admin.registrations', 'pattern' => 'admin.registrations*', 'icon' => 'user-check'],
+                ['label' => 'Account Approvals', 'route' => 'admin.registrations', 'pattern' => 'admin.registrations*', 'icon' => 'user-check'],
                 ['label' => 'Membership & PMES', 'route' => 'admin.membership', 'pattern' => 'admin.membership*', 'icon' => 'clipboard'],
                 ['label' => 'Members & e-Passbooks', 'route' => 'admin.members', 'pattern' => 'admin.members*', 'icon' => 'book'],
                 ['label' => 'Loan Processing & DSS', 'route' => 'admin.loans', 'pattern' => 'admin.loans*', 'icon' => 'banknotes'],

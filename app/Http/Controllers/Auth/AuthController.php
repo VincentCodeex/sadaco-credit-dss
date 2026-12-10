@@ -70,7 +70,7 @@ class AuthController extends Controller
         return redirect()->intended(PortalNavigation::homeRouteFor($user));
     }
 
-    public function showRegister(): View|RedirectResponse
+    public function showRegister(Request $request): View|RedirectResponse
     {
         if (Auth::check()) {
             /** @var User $user */
@@ -79,12 +79,18 @@ class AuthController extends Controller
             return redirect()->to(PortalNavigation::homeRouteFor($user));
         }
 
-        return view('auth.register');
+        $requestedType = (string) $request->query('type', 'non_member');
+        $selectedType = in_array($requestedType, ['member', 'non_member'], true) ? $requestedType : 'non_member';
+
+        return view('auth.register', [
+            'selectedType' => $selectedType,
+        ]);
     }
 
     public function register(Request $request): RedirectResponse
     {
         $validated = $request->validate([
+            'account_type' => ['nullable', 'string', 'in:member,non_member'],
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'phone' => ['required', 'string', 'max:30'],
@@ -92,26 +98,31 @@ class AuthController extends Controller
             'privacy_consent' => ['accepted'],
         ]);
 
+        $accountType = (string) ($validated['account_type'] ?? 'non_member');
+        $role = $accountType === 'member' ? UserRole::Member : UserRole::NonMember;
+
         $user = User::query()->create([
             'name' => trim($validated['name']),
             'email' => Str::lower(trim($validated['email'])),
             'phone' => trim($validated['phone']),
             'password' => Hash::make($validated['password']),
-            'role' => UserRole::NonMember,
+            'role' => $role,
             'account_status' => AccountStatus::Pending,
         ]);
 
-        AuditLogger::record('non_member.registered', $user, $user, null, [
-            'role' => UserRole::NonMember->value,
+        AuditLogger::record($accountType.'.registered', $user, $user, null, [
+            'role' => $role->value,
             'account_status' => AccountStatus::Pending->value,
         ], $request);
 
         Auth::login($user);
         $request->session()->regenerate();
 
+        $roleLabel = $role === UserRole::Member ? 'Member' : 'Non-Member';
+
         return redirect()
             ->route('registration.status')
-            ->with('status', 'Your Non-Member registration has been submitted and is awaiting SADACO Admin approval.');
+            ->with('status', "Your {$roleLabel} registration has been submitted and is awaiting SADACO Admin approval.");
     }
 
     public function registrationStatus(Request $request): View

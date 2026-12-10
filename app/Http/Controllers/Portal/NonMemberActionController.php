@@ -22,6 +22,21 @@ class NonMemberActionController extends Controller
         /** @var User $user */
         $user = $request->user();
 
+        // Prevent duplicate active membership applications
+        $existingActive = $user->membershipApplications()
+            ->whereNotIn('status', [
+                MembershipApplicationStatus::Rejected->value,
+                MembershipApplicationStatus::AppealDenied->value,
+            ])
+            ->first();
+
+        if ($existingActive) {
+            return back()->with(
+                'error',
+                "You already have an active membership application ({$existingActive->application_no}). Please track your progress and upload any missing documents below instead of submitting a second application."
+            );
+        }
+
         $maxKb = (int) config('sadaco.uploads.max_kb', 5120);
         $mimes = implode(',', (array) config('sadaco.uploads.allowed_mimes', ['pdf', 'jpg', 'jpeg', 'png']));
 
@@ -39,6 +54,8 @@ class NonMemberActionController extends Controller
             'document_types.*' => ['string', 'max:60'],
             'documents' => ['nullable', 'array'],
             'documents.*' => ['file', "mimes:{$mimes}", "max:{$maxKb}"],
+            'document_files' => ['nullable', 'array'],
+            'document_files.*' => ['nullable', 'file', "mimes:{$mimes}", "max:{$maxKb}"],
         ]);
 
         $application = DB::transaction(function () use ($user, $validated, $request): MembershipApplication {
@@ -57,8 +74,25 @@ class NonMemberActionController extends Controller
                 'monthly_income' => $validated['monthly_income'],
             ]);
 
+            // Individual clearly labeled document uploads (keyed by document_type)
+            foreach ((array) $request->file('document_files', []) as $docType => $file) {
+                if (! $file) {
+                    continue;
+                }
+                $stored = $this->files->store($file, "membership/{$app->id}");
+                MembershipDocument::query()->create([
+                    'membership_application_id' => $app->id,
+                    'document_type' => (string) $docType,
+                    ...$stored,
+                ]);
+            }
+
+            // Backward-compatible multi-file array upload support
             $types = (array) $request->input('document_types', []);
             foreach ((array) $request->file('documents', []) as $index => $file) {
+                if (! $file) {
+                    continue;
+                }
                 $stored = $this->files->store($file, "membership/{$app->id}");
                 MembershipDocument::query()->create([
                     'membership_application_id' => $app->id,
@@ -74,7 +108,7 @@ class NonMemberActionController extends Controller
             return $app;
         });
 
-        return back()->with('status', "Membership application {$application->application_no} submitted for Admin verification.");
+        return back()->with('status', "Membership application {$application->application_no} submitted! SADACO staff will now check your documents and schedule your PMES seminar.");
     }
 
     public function uploadDocument(Request $request, MembershipApplication $application): RedirectResponse
@@ -103,6 +137,8 @@ class NonMemberActionController extends Controller
             $application->update(['status' => MembershipApplicationStatus::Submitted]);
         }
 
-        return back()->with('status', 'Uploaded supporting document for Admin verification.');
+        $docName = ucwords(str_replace('_', ' ', $validated['document_type']));
+
+        return back()->with('status', "Uploaded {$docName} successfully for SADACO staff verification.");
     }
 }

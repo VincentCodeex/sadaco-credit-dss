@@ -62,6 +62,19 @@ class ImprovementPdfUiAndLocaleTest extends TestCase
             'account_status' => AccountStatus::Active,
         ]);
 
+        // Before submitting an application: shows initial form with 4 individual document boxes
+        $this->actingAs($nonMember)
+            ->get(route('non-member.membership'))
+            ->assertOk()
+            ->assertSee('Required Supporting Documents')
+            ->assertSee('Valid Government ID')
+            ->assertSee('Barangay Clearance')
+            ->assertSee('2x2 ID Photo')
+            ->assertSee('Signed Subscription Agreement')
+            ->assertSee('Attach File')
+            ->assertDontSee("(f.name).join(', ')", false);
+
+        // After submitting an application: hides duplicate form & shows per-document upload status
         MembershipApplication::query()->create([
             'user_id' => $nonMember->id,
             'application_no' => 'MEM-2026-TEST01',
@@ -71,12 +84,7 @@ class ImprovementPdfUiAndLocaleTest extends TestCase
         $this->actingAs($nonMember)
             ->get(route('non-member.membership'))
             ->assertOk()
-            ->assertSee('Required Supporting Documents')
-            ->assertSee('Valid Government ID')
-            ->assertSee('Barangay Clearance')
-            ->assertSee('2x2 ID Photo')
-            ->assertSee('Signed Subscription Agreement')
-            ->assertSee('Attach Files')
+            ->assertSee('MEM-2026-TEST01')
             ->assertSee('Attach File')
             ->assertSee('Upload Document');
     }
@@ -110,7 +118,7 @@ class ImprovementPdfUiAndLocaleTest extends TestCase
             ->get(route('non-member.membership'))
             ->assertOk()
             ->assertSee('Mga Kinakailangang Dokumento')
-            ->assertSee('Maglakip ng mga File');
+            ->assertSee('Maglakip ng File');
 
         // Tagalog (tl)
         $this->get(route('locale.set', ['locale' => 'tl']))->assertRedirect();

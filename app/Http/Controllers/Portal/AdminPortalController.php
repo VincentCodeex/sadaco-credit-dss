@@ -30,7 +30,10 @@ class AdminPortalController extends Controller
     {
         return view('portals.admin.dashboard', [
             'stats' => [
-                'pending_registrations' => User::query()->where('role', UserRole::NonMember)->where('account_status', AccountStatus::Pending)->count(),
+                'pending_registrations' => User::query()
+                    ->whereIn('role', [UserRole::NonMember, UserRole::Member])
+                    ->where('account_status', AccountStatus::Pending)
+                    ->count(),
                 'pending_memberships' => MembershipApplication::query()->whereNotIn('status', [MembershipApplicationStatus::Approved, MembershipApplicationStatus::Rejected])->count(),
                 'pending_loans' => LoanApplication::query()->whereIn('status', [LoanApplicationStatus::Submitted, LoanApplicationStatus::UnderVerification, LoanApplicationStatus::Verified, LoanApplicationStatus::Assessed])->count(),
                 'overdue_loans' => Loan::query()->where('status', LoanStatus::Overdue)->count(),
@@ -55,7 +58,7 @@ class AdminPortalController extends Controller
         $status = trim((string) $request->query('status', 'pending'));
 
         $registrations = User::query()
-            ->where('role', UserRole::NonMember)
+            ->whereIn('role', [UserRole::NonMember, UserRole::Member])
             ->when($status !== 'all', fn ($q) => $q->where('account_status', $status))
             ->latest()
             ->paginate(15)
