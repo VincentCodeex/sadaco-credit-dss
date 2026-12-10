@@ -19,13 +19,13 @@
                 </a>
 
                 <div class="mb-6 max-w-sm rounded-xl bg-slate-950/35 px-5 py-4 text-left backdrop-blur-[2px] ring-1 ring-white/10">
-                    <h2 class="text-2xl font-semibold leading-snug text-white drop-shadow-xs">
+                    <h2 class="text-xl font-semibold leading-snug text-white drop-shadow-xs">
                         {{ __('Create your SADACO Non-Member account.') }}
                     </h2>
-                    <p class="mt-2 text-xs leading-relaxed text-white/85">
-                        {{ __('Book Pre- & Post-Harvest agricultural facilities or submit your cooperative membership application once activated by Admin.') }}
+                    <p class="mt-1.5 text-xs leading-relaxed text-white/85">
+                        {{ __('Book farm facilities or apply for membership once approved.') }}
                     </p>
-                    <p class="mt-2.5 text-[11px] font-semibold tracking-widest uppercase text-amber-300">
+                    <p class="mt-2 text-[11px] font-semibold tracking-widest uppercase text-amber-300">
                         One Vision, One Belief, One Feeling
                     </p>
                 </div>

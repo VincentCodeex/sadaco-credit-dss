@@ -1,4 +1,4 @@
-<x-layouts.portal title="Membership, PMES & Share Pledges" subtitle="Track membership verification, PMES attendance, annual share pledges, and Share Certificates">
+<x-layouts.portal title="Membership & PMES">
     <div class="grid gap-6 lg:grid-cols-2">
         <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
             <h2 class="text-base font-bold text-slate-900">Membership Record</h2>

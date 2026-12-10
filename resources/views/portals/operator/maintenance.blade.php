@@ -1,4 +1,4 @@
-<x-layouts.portal title="Machinery Maintenance Reports" subtitle="Report machinery or facility maintenance needs from the field">
+<x-layouts.portal title="Maintenance Reports">
     <div class="mb-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
         <h2 class="text-base font-bold text-slate-900">Report Maintenance Need</h2>
         <form method="POST" action="{{ route('operator.maintenance.store') }}" class="mt-4 grid gap-3 sm:grid-cols-4 text-xs">

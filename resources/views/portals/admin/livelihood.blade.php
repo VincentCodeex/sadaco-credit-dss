@@ -1,4 +1,4 @@
-<x-layouts.portal title="Livelihood Reward Review" subtitle="Run eligibility evaluation and record SADACO's final decision on identified Members">
+<x-layouts.portal title="Livelihood Reward Review">
     <form method="POST" action="{{ route('admin.livelihood.run') }}" class="mb-6 flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
         @csrf
         <input type="text" name="period_label" value="{{ now()->year.'-Q'.now()->quarter }}" required placeholder="Period label (e.g. 2026-Q4)"

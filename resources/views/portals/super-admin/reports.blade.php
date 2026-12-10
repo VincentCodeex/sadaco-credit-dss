@@ -1,4 +1,4 @@
-<x-layouts.portal title="Executive Reports & Analytics" subtitle="Live cooperative financial, lending, savings, and facility summary with printable PDF & CSV exports">
+<x-layouts.portal title="Reports & Analytics">
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         <x-stat-card label="Registered Member Profiles" :value="$summary['members']" accent="emerald" icon="users" />
         <x-stat-card label="Total Share Capital" :value="'PHP '.number_format($summary['total_share_capital'], 2)" accent="emerald" icon="book" />

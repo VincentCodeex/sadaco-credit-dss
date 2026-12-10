@@ -1,4 +1,4 @@
-<x-layouts.portal title="Profile & Notifications" subtitle="Manage personal profile information and review SADACO in-app notifications">
+<x-layouts.portal title="Profile & Notifications">
     <div class="grid gap-6 lg:grid-cols-2">
         <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
             <h2 class="text-base font-bold text-slate-900">Personal &amp; Farm Profile</h2>

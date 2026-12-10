@@ -1,64 +1,71 @@
-<x-layouts.portal title="Lending DSS & SHAP Oversight" subtitle="Monitor XGBoost vs. Logistic Regression performance, Global & Per-Borrower SHAP charts, and retrain models">
-    {{-- Governance & FastAPI Health Banner --}}
+<x-layouts.portal title="Lending DSS & SHAP Oversight">
+    {{-- Governance & ML Health Banner --}}
     <div class="mb-6 grid gap-4 lg:grid-cols-3">
         <div class="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-950 lg:col-span-2">
-            <p class="font-bold">Decision Support &amp; Explainability Rule</p>
-            <p class="mt-1">XGBoost risk levels, recommended loan limits, and SHAP factor charts are strictly decision support. Final loan approvals and rejections always remain with authorized SADACO personnel.</p>
+            <p class="font-semibold">Decision Support Notice</p>
+            <p class="mt-1">Risk scores, suggested limits, and SHAP charts are advisory only. Final loan decisions remain with authorized SADACO officers.</p>
         </div>
         <div class="rounded-2xl border {{ $mlHealth['online'] ? 'border-emerald-200 bg-emerald-50 text-emerald-950' : 'border-rose-200 bg-rose-50 text-rose-950' }} p-4 text-xs">
             <div class="flex items-center justify-between">
-                <p class="font-bold">FastAPI ML Service</p>
+                <p class="font-semibold">ML Risk Service</p>
                 <x-status-badge :status="$mlHealth['online'] ? 'active' : 'overdue'" />
             </div>
             <p class="mt-1">{{ $mlHealth['message'] }}</p>
             @if ($mlHealth['active_model_version'])
-                <p class="mt-1 font-mono text-[11px]">Loaded: {{ $mlHealth['active_model_version'] }}</p>
+                <p class="mt-1 font-mono text-[11px]">Active: {{ $mlHealth['active_model_version'] }}</p>
             @endif
         </div>
     </div>
 
-    {{-- Retraining Controls (Real CSV / MySQL Repayments / Dev Synthetic) --}}
+    {{-- Retraining Controls --}}
     <div class="mb-6 grid gap-4 lg:grid-cols-3">
-        {{-- 1. Real SADACO Historical CSV Upload --}}
+        {{-- 1. Historical CSV Upload --}}
         <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
             <div class="flex items-center justify-between gap-2">
-                <h2 class="text-sm font-bold text-slate-900">1. Train on Real SADACO CSV</h2>
-                <a href="{{ route('super-admin.dss.csv-template') }}" class="text-xs font-semibold text-emerald-700 hover:underline">Download Template</a>
+                <h2 class="text-sm font-semibold text-slate-900">Train from CSV</h2>
+                <a href="{{ route('super-admin.dss.csv-template') }}" class="text-xs font-medium text-emerald-700 hover:underline">Template</a>
             </div>
-            <p class="mt-1 text-xs text-slate-500">Upload SADACO's historical borrower, loan, and repayment CSV (requires <code>defaulted</code> column: 0 = paid, 1 = defaulted).</p>
-            <form method="POST" action="{{ route('super-admin.dss.retrain-csv') }}" enctype="multipart/form-data" class="mt-3 space-y-3">
+            <p class="mt-1 text-xs text-slate-500">Upload historical loan records (requires a <code>defaulted</code> column: 0 = paid, 1 = defaulted).</p>
+            <form method="POST" action="{{ route('super-admin.dss.retrain-csv') }}" enctype="multipart/form-data" class="mt-3 space-y-2.5">
                 @csrf
-                <input type="file" name="dataset_csv" accept=".csv,.txt" required class="block w-full text-xs text-slate-600">
-                <button type="submit" class="w-full rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-800">
-                    Upload CSV &amp; Train XGBoost
+                <div class="flex items-center gap-2">
+                    <label for="dss-csv-upload" class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#064e3b] bg-white px-3 py-1.5 text-xs font-semibold text-[#064e3b] hover:bg-emerald-50">
+                        <span>{{ __('Attach File') }}</span>
+                    </label>
+                    <input id="dss-csv-upload" type="file" name="dataset_csv" accept=".csv,.txt" required class="sr-only"
+                           onchange="document.getElementById('dss-csv-name').textContent = this.files[0] ? this.files[0].name : @json(__('No file selected yet'));">
+                    <span id="dss-csv-name" class="truncate text-xs text-slate-500">{{ __('No file selected yet') }}</span>
+                </div>
+                <button type="submit" class="w-full rounded-xl bg-emerald-700 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-800">
+                    Upload CSV &amp; Train
                 </button>
             </form>
         </div>
 
-        {{-- 2. Retrain from Live MySQL Repayments --}}
+        {{-- 2. Retrain from Database Outcomes --}}
         <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-            <h2 class="text-sm font-bold text-slate-900">2. Retrain from MySQL Records</h2>
-            <p class="mt-1 text-xs text-slate-500">Uses completed (Fully Paid / Defaulted) SADACO loans stored in MySQL as new repayment outcomes accumulate.</p>
+            <h2 class="text-sm font-semibold text-slate-900">Retrain from Database</h2>
+            <p class="mt-1 text-xs text-slate-500">Uses completed (Fully Paid / Defaulted) SADACO loans recorded in the database.</p>
             <p class="mt-3 rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-700">
-                Available outcomes in MySQL: <strong>{{ $completedDbLoansCount }}</strong> <span class="text-slate-400">(min 30)</span>
+                Completed loans available: <strong>{{ $completedDbLoansCount }}</strong> <span class="text-slate-400">(min. 30)</span>
             </p>
             <form method="POST" action="{{ route('super-admin.dss.retrain-db') }}" class="mt-3">
                 @csrf
-                <button type="submit" class="w-full rounded-xl bg-sky-700 px-4 py-2 text-xs font-bold text-white hover:bg-sky-800">
-                    Retrain from SADACO Database
+                <button type="submit" class="w-full rounded-xl bg-sky-700 px-4 py-2 text-xs font-semibold text-white hover:bg-sky-800">
+                    Retrain from Database
                 </button>
             </form>
         </div>
 
-        {{-- 3. Development-Only Synthetic Data --}}
+        {{-- 3. Development Synthetic Data --}}
         <div class="rounded-2xl border border-dashed border-amber-300 bg-amber-50/40 p-5 shadow-xs">
-            <h2 class="text-sm font-bold text-amber-950">3. Dev/Testing Synthetic Mode</h2>
-            <p class="mt-1 text-xs text-amber-900/80">Clearly labeled <code>synthetic_dev</code> dataset for pipeline testing only. Never report synthetic metrics as real SADACO results.</p>
+            <h2 class="text-sm font-semibold text-amber-950">Synthetic Test Mode</h2>
+            <p class="mt-1 text-xs text-amber-900/80">Trains a <code>synthetic_dev</code> model for testing only (never reported as live results).</p>
             <form method="POST" action="{{ route('super-admin.dss.retrain-dev') }}" class="mt-3 flex items-center gap-2">
                 @csrf
                 <input type="number" name="synthetic_samples" value="600" min="150" max="3000" class="w-24 rounded-xl border border-amber-300 bg-white px-2.5 py-2 text-xs">
-                <button type="submit" class="flex-1 rounded-xl bg-amber-500 px-3 py-2 text-xs font-bold text-emerald-950 hover:bg-amber-400">
-                    Run Dev Synthetic Train
+                <button type="submit" class="flex-1 rounded-xl bg-amber-500 px-3 py-2 text-xs font-semibold text-emerald-950 hover:bg-amber-400">
+                    Run Test Train
                 </button>
             </form>
         </div>

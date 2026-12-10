@@ -10,7 +10,7 @@
         : array_keys($docLabelMap);
 @endphp
 
-<x-layouts.portal title="Apply for SADACO Membership" subtitle="Submit your membership application, upload required documents, and track PMES schedules">
+<x-layouts.portal title="Apply for SADACO Membership">
     <div class="mb-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
         <h2 class="text-base font-bold text-slate-900">{{ __('Submit Membership Application') }}</h2>
         <p class="mt-1 text-xs text-slate-500">

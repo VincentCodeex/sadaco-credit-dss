@@ -1,11 +1,11 @@
-<x-layouts.portal title="Admin Operations Dashboard" subtitle="Membership approvals, PMES, lending evaluation, repayments, and facility dispatching">
+<x-layouts.portal title="Operations Dashboard">
     <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-        <x-stat-card label="Pending Non-Member Approvals" :value="$stats['pending_registrations']" subtext="Registrations waiting for activation" accent="amber" icon="user-check" />
-        <x-stat-card label="Active Membership Applications" :value="$stats['pending_memberships']" subtext="Requirements, PMES & verification" accent="sky" icon="clipboard" />
-        <x-stat-card label="Loan Review Queue" :value="$stats['pending_loans']" subtext="Pending verification, DSS & decision" accent="emerald" icon="banknotes" />
-        <x-stat-card label="Overdue Loan Accounts" :value="$stats['overdue_loans']" subtext="Eligible for late penalty / demand letters" accent="rose" icon="shield" />
-        <x-stat-card label="Pending Facility Bookings" :value="$stats['pending_bookings']" subtext="Awaiting schedule approval & dispatch" accent="amber" icon="tractor" />
-        <x-stat-card label="Open Maintenance Reports" :value="$stats['open_maintenance']" subtext="Reported by Machine Operators" accent="rose" icon="wrench" />
+        <x-stat-card label="Pending Registrations" :value="$stats['pending_registrations']" accent="amber" icon="user-check" />
+        <x-stat-card label="Membership Applications" :value="$stats['pending_memberships']" accent="sky" icon="clipboard" />
+        <x-stat-card label="Loan Review Queue" :value="$stats['pending_loans']" accent="emerald" icon="banknotes" />
+        <x-stat-card label="Overdue Loans" :value="$stats['overdue_loans']" accent="rose" icon="shield" />
+        <x-stat-card label="Pending Facility Bookings" :value="$stats['pending_bookings']" accent="amber" icon="tractor" />
+        <x-stat-card label="Open Maintenance Reports" :value="$stats['open_maintenance']" accent="rose" icon="wrench" />
     </div>
 
     <div class="mt-6 grid gap-6 lg:grid-cols-3">

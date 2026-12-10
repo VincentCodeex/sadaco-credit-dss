@@ -1,4 +1,4 @@
-<x-layouts.portal title="Pre- & Post-Harvest Facilities" subtitle="Book Tiller, Bao-bao, Thresher, Rice Mill, or Traditional Sun-Drying Floor at Member rates">
+<x-layouts.portal title="Pre- & Post-Harvest Facilities">
     <x-facility-availability-grid :facilities="$facilities" />
 
     <div class="mb-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">

@@ -1,8 +1,8 @@
-<x-layouts.portal title="Digital e-Passbook" subtitle="Share capital, Capital Build-Up (CBU), savings balances, and verified transaction ledger">
+<x-layouts.portal title="e-Passbook">
     <div class="mb-6 grid gap-4 sm:grid-cols-3">
-        <x-stat-card label="Share Capital" :value="'PHP '.number_format((float) ($profile?->share_capital_balance ?? 0), 2)" accent="emerald" />
-        <x-stat-card label="Capital Build-Up (CBU)" :value="'PHP '.number_format((float) ($profile?->cbu_balance ?? 0), 2)" accent="sky" />
-        <x-stat-card label="Savings Balance" :value="'PHP '.number_format((float) ($profile?->savings_balance ?? 0), 2)" accent="emerald" />
+        <x-stat-card label="Share Capital" :value="'₱'.number_format((float) ($profile?->share_capital_balance ?? 0), 2)" accent="emerald" icon="book" />
+        <x-stat-card label="Capital Build-Up (CBU)" :value="'₱'.number_format((float) ($profile?->cbu_balance ?? 0), 2)" accent="sky" icon="banknotes" />
+        <x-stat-card label="Savings Balance" :value="'₱'.number_format((float) ($profile?->savings_balance ?? 0), 2)" accent="emerald" icon="chart" />
     </div>
 
     <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">

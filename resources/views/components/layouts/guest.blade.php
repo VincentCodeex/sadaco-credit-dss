@@ -9,7 +9,7 @@
     <link rel="icon" type="image/jpeg" href="{{ asset('images/sadaco-logo.jpg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-[#f1f5f9] text-slate-800 flex flex-col">
@@ -52,7 +52,7 @@
 
         <footer class="border-t border-slate-200 bg-white py-5 text-center text-xs text-slate-500">
             <p class="font-medium text-slate-700">{{ config('sadaco.cooperative.name') }} &middot; {{ config('sadaco.cooperative.address') }}</p>
-            <p class="mt-1">Integrated Credit Decision Support System (XGBoost + SHAP) &amp; Pre-/Post-Harvest Facilities Management</p>
+            <p class="mt-1 text-[11px] text-slate-400">CDA Reg. No. 9520-11018448 &middot; &copy;{{ now()->format('Y') }} SADACO</p>
         </footer>
     @endif
 

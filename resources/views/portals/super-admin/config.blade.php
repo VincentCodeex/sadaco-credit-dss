@@ -1,4 +1,4 @@
-<x-layouts.portal title="System Configuration" subtitle="Dynamically configure membership policies, loan parameters, and Pre- & Post-Harvest facility rates">
+<x-layouts.portal title="System Configuration">
     <div class="space-y-6">
         {{-- Global Policy Settings --}}
         <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">

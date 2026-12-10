@@ -1,9 +1,9 @@
-<x-layouts.portal title="Member Dashboard" subtitle="e-Passbook summary, loan limit, active schedules, facility bookings, and Livelihood Reward status">
+<x-layouts.portal title="Member Dashboard">
     <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-        <x-stat-card label="Share Capital" :value="'PHP '.number_format((float) ($profile?->share_capital_balance ?? 0), 2)" accent="emerald" icon="book" />
-        <x-stat-card label="Capital Build-Up (CBU)" :value="'PHP '.number_format((float) ($profile?->cbu_balance ?? 0), 2)" accent="sky" icon="banknotes" />
-        <x-stat-card label="Savings Balance" :value="'PHP '.number_format((float) ($profile?->savings_balance ?? 0), 2)" accent="emerald" icon="chart" />
-        <x-stat-card label="Current Loan Limit" :value="'PHP '.number_format((float) ($profile?->current_loan_limit ?? 0), 2)" :subtext="'Loan Cycle: '.($profile?->current_loan_cycle ?? 0)" accent="amber" icon="award" />
+        <x-stat-card label="Share Capital" :value="'₱'.number_format((float) ($profile?->share_capital_balance ?? 0), 2)" accent="emerald" icon="book" />
+        <x-stat-card label="Capital Build-Up (CBU)" :value="'₱'.number_format((float) ($profile?->cbu_balance ?? 0), 2)" accent="sky" icon="banknotes" />
+        <x-stat-card label="Savings Balance" :value="'₱'.number_format((float) ($profile?->savings_balance ?? 0), 2)" accent="emerald" icon="chart" />
+        <x-stat-card label="Loan Limit" :value="'₱'.number_format((float) ($profile?->current_loan_limit ?? 0), 2)" :subtext="'Cycle '.($profile?->current_loan_cycle ?? 0)" accent="amber" icon="award" />
     </div>
 
     <div class="mt-6 grid gap-6 lg:grid-cols-3">

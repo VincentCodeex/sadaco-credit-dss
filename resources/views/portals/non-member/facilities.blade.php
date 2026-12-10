@@ -1,4 +1,4 @@
-<x-layouts.portal title="Facility Bookings" subtitle="Book Tiller, Bao-bao, Thresher, Rice Mill, or Traditional Sun-Drying Floor and track fees & payments">
+<x-layouts.portal title="Facility Bookings">
     <x-facility-availability-grid :facilities="$facilities" />
 
     <div class="mb-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">

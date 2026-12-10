@@ -1,4 +1,4 @@
-<x-layouts.portal title="Cooperative Reports Center" subtitle="Generate and export Membership, Loan, Savings, Repayment, Facility Usage, and Financial reports (PDF & CSV)">
+<x-layouts.portal title="Reports Center">
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <x-stat-card label="Verified Members" :value="$metrics['members_count']" accent="emerald" icon="users" />
         <x-stat-card label="Share Capital Total" :value="'PHP '.number_format($metrics['total_share_capital'], 2)" accent="emerald" icon="book" />

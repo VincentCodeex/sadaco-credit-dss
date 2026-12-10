@@ -15,7 +15,7 @@
     <link rel="icon" type="image/jpeg" href="{{ asset('images/sadaco-logo.jpg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
@@ -175,16 +175,11 @@
         </aside>
 
         <main class="enigma-content">
-            <div class="mb-6 flex flex-wrap items-end justify-between gap-3 intro-y">
-                <div>
-                    <h1 class="text-lg font-medium text-slate-800">{{ __($title) }}</h1>
-                    @if ($subtitle)
-                        <p class="mt-0.5 text-xs text-slate-500">{{ __($subtitle) }}</p>
-                    @endif
-                </div>
-                <span class="rounded-md bg-white px-3 py-1.5 text-xs font-medium text-slate-600 shadow-2xs ring-1 ring-slate-200/80">
-                    {{ config('sadaco.cooperative.name') }}
-                </span>
+            <div class="mb-6 intro-y">
+                <h1 class="text-xl font-semibold tracking-tight text-slate-900">{{ __($title) }}</h1>
+                @if ($subtitle)
+                    <p class="mt-0.5 text-xs text-slate-500">{{ __($subtitle) }}</p>
+                @endif
             </div>
 
             @if (session('status'))

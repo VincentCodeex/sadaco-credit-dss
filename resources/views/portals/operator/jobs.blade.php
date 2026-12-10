@@ -1,4 +1,4 @@
-<x-layouts.portal title="Assigned Jobs & Work Outputs" subtitle="Update job status (Scheduled, In Progress, Completed) and record completed field work outputs">
+<x-layouts.portal title="Assigned Jobs & Outputs">
     <div class="space-y-4">
         @forelse ($jobs as $job)
             <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">

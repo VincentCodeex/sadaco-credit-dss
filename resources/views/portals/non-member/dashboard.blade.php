@@ -1,8 +1,8 @@
-<x-layouts.portal title="Non-Member Dashboard" subtitle="Book Pre- & Post-Harvest facilities and track your SADACO membership application">
+<x-layouts.portal title="Non-Member Dashboard">
     <div class="grid gap-4 sm:grid-cols-3">
-        <x-stat-card label="Account Status" :value="$user->account_status->label()" accent="emerald" />
-        <x-stat-card label="Available Facilities" :value="$facilities->where('status', 'available')->count()" subtext="Tiller, Bao-bao, Thresher, Rice Mill, Sun-Drying Floor" accent="sky" />
-        <x-stat-card label="Membership Application" :value="$latestMembershipApp ? ucwords(str_replace('_', ' ', $latestMembershipApp->status->value)) : 'Not Applied Yet'" accent="amber" />
+        <x-stat-card label="Account Status" :value="$user->account_status->label()" accent="emerald" icon="user-check" />
+        <x-stat-card label="Available Facilities" :value="$facilities->where('status', 'available')->count()" accent="sky" icon="tractor" />
+        <x-stat-card label="Membership Application" :value="$latestMembershipApp ? ucwords(str_replace('_', ' ', $latestMembershipApp->status->value)) : 'Not Applied'" accent="amber" icon="clipboard" />
     </div>
 
     <div class="mt-6 grid gap-6 lg:grid-cols-2">

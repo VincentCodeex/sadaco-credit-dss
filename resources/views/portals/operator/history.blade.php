@@ -1,4 +1,4 @@
-<x-layouts.portal title="Completed Job History" subtitle="Past assignments and recorded field work outputs (hectares tilled, sacks threshed/sun-dried, kg milled)">
+<x-layouts.portal title="Job History">
     <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
         <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-slate-200 text-sm">

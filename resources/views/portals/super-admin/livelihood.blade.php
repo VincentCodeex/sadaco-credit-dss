@@ -1,4 +1,4 @@
-<x-layouts.portal title="Livelihood Reward Configuration & Oversight" subtitle="Configure SADACO eligibility rules and run candidate identification for Admin review">
+<x-layouts.portal title="Livelihood Reward Config">
     <div class="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
         <strong>Advisory Rule:</strong> The Livelihood Reward Algorithm only identifies potentially qualified Members based on SADACO's criteria. Final selection and approval stay with authorized SADACO personnel.
     </div>

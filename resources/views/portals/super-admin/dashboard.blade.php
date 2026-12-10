@@ -1,11 +1,11 @@
-<x-layouts.portal title="Super Admin Dashboard" subtitle="System-wide governance, configurable policies, XGBoost + SHAP oversight, and audit trails">
+<x-layouts.portal title="Super Admin Dashboard">
     <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-        <x-stat-card label="Total User Accounts" :value="$stats['total_users']" subtext="Across all 5 cooperative roles" accent="emerald" icon="users" />
-        <x-stat-card label="Active Members" :value="$stats['active_members']" subtext="Verified SADACO cooperative members" accent="emerald" icon="user-check" />
-        <x-stat-card label="Pending Approvals" :value="$stats['pending_accounts']" subtext="Accounts awaiting Admin activation" accent="amber" icon="clipboard" />
-        <x-stat-card label="Active Loan Products" :value="$stats['loan_products']" subtext="Microfinance, Agricultural & RELOD" accent="sky" icon="banknotes" />
-        <x-stat-card label="Configured Facilities" :value="$stats['facilities']" subtext="Pre- & Post-Harvest agricultural machinery" accent="slate" icon="tractor" />
-        <x-stat-card label="DSS Risk Assessments" :value="$stats['assessments']" subtext="XGBoost + SHAP loan evaluations logged" accent="emerald" icon="cpu" />
+        <x-stat-card label="Total Accounts" :value="$stats['total_users']" accent="emerald" icon="users" />
+        <x-stat-card label="Active Members" :value="$stats['active_members']" accent="emerald" icon="user-check" />
+        <x-stat-card label="Pending Approvals" :value="$stats['pending_accounts']" accent="amber" icon="clipboard" />
+        <x-stat-card label="Loan Products" :value="$stats['loan_products']" accent="sky" icon="banknotes" />
+        <x-stat-card label="Facilities" :value="$stats['facilities']" accent="slate" icon="tractor" />
+        <x-stat-card label="Risk Assessments" :value="$stats['assessments']" accent="emerald" icon="cpu" />
     </div>
 
     <div class="mt-6 grid gap-6 lg:grid-cols-3">
@@ -21,8 +21,8 @@
                     <div class="flex justify-between"><dt class="text-slate-500">Trained At</dt><dd>{{ $activeModel->trained_at?->format('M d, Y H:i') }}</dd></div>
                 </dl>
             @else
-                <div class="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 text-sm text-slate-600">
-                    No trained XGBoost model run logged yet. Model training and FastAPI integration will be activated in Phase 6 &amp; 7.
+                <div class="mt-4 rounded-lg border border-dashed border-slate-300 bg-slate-50 p-4 text-xs text-slate-600">
+                    No trained model run logged yet. Open <strong>Lending DSS &amp; SHAP</strong> to train from CSV or database records.
                 </div>
             @endif
         </div>

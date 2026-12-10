@@ -1,9 +1,9 @@
-<x-layouts.portal title="Machine Operator Dashboard" subtitle="Assigned Pre- & Post-Harvest machinery, job schedules, operating locations, and work outputs">
+<x-layouts.portal title="Operator Dashboard">
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <x-stat-card label="Scheduled Jobs" :value="$stats['scheduled']" accent="amber" />
-        <x-stat-card label="In Progress" :value="$stats['in_progress']" accent="sky" />
-        <x-stat-card label="Completed Jobs" :value="$stats['completed']" accent="emerald" />
-        <x-stat-card label="Open Maintenance Reports" :value="$stats['open_maintenance']" accent="rose" />
+        <x-stat-card label="Scheduled Jobs" :value="$stats['scheduled']" accent="amber" icon="clipboard" />
+        <x-stat-card label="In Progress" :value="$stats['in_progress']" accent="sky" icon="tractor" />
+        <x-stat-card label="Completed Jobs" :value="$stats['completed']" accent="emerald" icon="user-check" />
+        <x-stat-card label="Open Maintenance" :value="$stats['open_maintenance']" accent="rose" icon="wrench" />
     </div>
 
     <div class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">

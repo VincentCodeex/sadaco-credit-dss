@@ -1,4 +1,4 @@
-<x-layouts.portal title="Financial & System Audit Trails" subtitle="Immutable log of authentication, approvals, lending, configuration, and ML events">
+<x-layouts.portal title="Financial Audit Trails">
     <form method="GET" action="{{ route('super-admin.audit') }}" class="mb-5 flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
         <input type="text" name="action" value="{{ $actionFilter }}" placeholder="Filter by action (e.g. auth.login, loan.approved)..."
                class="min-w-60 flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-emerald-600 focus:outline-none">

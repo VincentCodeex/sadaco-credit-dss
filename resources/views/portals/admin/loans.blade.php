@@ -1,4 +1,4 @@
-<x-layouts.portal title="Loan Processing, Credit DSS & Demand Letters" subtitle="Verify applications, run XGBoost + SHAP risk support, approve/reject loans, disburse, record repayments & issue Demand Letters">
+<x-layouts.portal title="Loan Processing & DSS">
     <div class="mb-6 grid gap-4 sm:grid-cols-3">
         <x-stat-card label="Applications in Queue" :value="$applications->total()" accent="emerald" />
         <x-stat-card label="Loans (Approved / Active)" :value="$activeLoans->count()" accent="sky" />

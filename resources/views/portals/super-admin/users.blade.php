@@ -1,4 +1,4 @@
-<x-layouts.portal title="User Accounts & Roles" subtitle="Create, search, and manage system-wide user accounts, roles, privileges, and statuses">
+<x-layouts.portal title="User Accounts & Roles">
     {{-- Create Account Form --}}
     <div class="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
         <h2 class="text-sm font-bold text-slate-900">Create New Account (Admin, Operator, Super Admin, Member, Non-Member)</h2>

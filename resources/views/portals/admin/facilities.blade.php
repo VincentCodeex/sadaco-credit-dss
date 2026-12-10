@@ -1,4 +1,4 @@
-<x-layouts.portal title="Facilities & Machine Operators" subtitle="Approve bookings, record manual service fee payments, dispatch Machine Operators, and resolve maintenance issues">
+<x-layouts.portal title="Facilities & Machine Operators">
     <div class="mb-6 grid gap-4 sm:grid-cols-3">
         <x-stat-card label="Configured Facilities" :value="$facilities->count()" accent="emerald" icon="tractor" />
         <x-stat-card label="Assigned Job Orders" :value="$jobOrdersCount" accent="sky" icon="clipboard" />

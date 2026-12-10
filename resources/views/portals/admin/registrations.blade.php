@@ -1,4 +1,4 @@
-<x-layouts.portal title="Non-Member Account Registrations" subtitle="Approve and activate Non-Member accounts or reject with a reason">
+<x-layouts.portal title="Non-Member Approvals">
     <div class="mb-5 flex flex-wrap gap-2">
         @foreach (['pending' => 'Pending', 'active' => 'Approved / Active', 'rejected' => 'Rejected', 'all' => 'All'] as $key => $label)
             <a href="{{ route('admin.registrations', ['status' => $key]) }}"

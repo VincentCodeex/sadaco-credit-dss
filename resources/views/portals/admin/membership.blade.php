@@ -1,4 +1,4 @@
-<x-layouts.portal title="Membership Applications & PMES" subtitle="Check requirements, schedule PMES & record attendance, verify fees/share capital, and upgrade to Member">
+<x-layouts.portal title="Membership & PMES">
     <div class="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
         <h2 class="text-sm font-bold text-slate-900">Create PMES Schedule</h2>
         <form method="POST" action="{{ route('admin.pmes.store') }}" class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">

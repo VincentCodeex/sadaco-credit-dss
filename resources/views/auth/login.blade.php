@@ -19,13 +19,13 @@
                 </a>
 
                 <div class="mb-6 max-w-sm rounded-xl bg-slate-950/35 px-5 py-4 text-left backdrop-blur-[2px] ring-1 ring-white/10">
-                    <h2 class="text-2xl font-semibold leading-snug text-white drop-shadow-xs">
-                        {{ __('A few more clicks to sign in to your portal.') }}
+                    <h2 class="text-xl font-semibold leading-snug text-white drop-shadow-xs">
+                        {{ __('Member & Facilities Portal') }}
                     </h2>
-                    <p class="mt-2 text-xs leading-relaxed text-white/85">
-                        San Agustin DAVSUR Agriculture Cooperative — Lending Decision Support (XGBoost + SHAP) &amp; Agricultural Facilities System.
+                    <p class="mt-1.5 text-xs leading-relaxed text-white/85">
+                        {{ __('Digos City, Davao del Sur') }}
                     </p>
-                    <p class="mt-2.5 text-[11px] font-semibold tracking-widest uppercase text-amber-300">
+                    <p class="mt-2 text-[11px] font-semibold tracking-widest uppercase text-amber-300">
                         One Vision, One Belief, One Feeling
                     </p>
                 </div>
@@ -45,8 +45,8 @@
                         </div>
 
                         <h1 class="text-center text-2xl font-bold text-slate-900 xl:text-left xl:text-3xl">{{ __('Sign In') }}</h1>
-                        <p class="mt-1.5 text-center text-xs text-slate-500 sm:text-sm xl:text-left">
-                            {{ __('Super Admin, Admin, Member, Non-Member & Machine Operator Portal') }}
+                        <p class="mt-1.5 text-center text-sm text-slate-500 xl:text-left">
+                            {{ __('Sign in to your cooperative account') }}
                         </p>
 
                         @if (session('status'))
@@ -106,15 +106,11 @@
                                 </a>
                             </div>
                         </form>
-
-                        <p class="mt-8 text-center text-xs text-slate-500 xl:text-left">
-                            San Agustin DAVSUR Agriculture Cooperative &middot; Digos City, Davao del Sur
-                        </p>
                     </div>
                 </div>
 
                 <p class="text-center text-[11px] text-white/80 xl:text-right xl:text-slate-400">
-                    &copy;{{ now()->format('Y') }} SADACO. All Rights Reserved.
+                    &copy;{{ now()->format('Y') }} SADACO &middot; Digos City, Davao del Sur
                 </p>
             </div>
         </div>
