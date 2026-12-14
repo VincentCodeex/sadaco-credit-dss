@@ -18,7 +18,7 @@
                     </span>
                 </a>
 
-                <div class="mb-4 max-w-sm rounded-xl bg-slate-950/40 px-5 py-4 text-left backdrop-blur-[2px] ring-1 ring-white/15">
+                <div class="sadaco-glass-dark mb-4 max-w-sm rounded-2xl px-5 py-4 text-left">
                     <h2 class="text-lg font-semibold leading-snug text-white xl:text-xl">
                         {{ __('Member & Facilities Portal') }}
                     </h2>
@@ -41,7 +41,7 @@
                 </div>
 
                 <div class="my-auto py-6">
-                    <div class="mx-auto w-full max-w-md rounded-2xl bg-white px-6 py-8 shadow-xl lg:bg-transparent lg:p-0 lg:shadow-none">
+                    <div class="sadaco-glass mx-auto w-full max-w-md rounded-2xl px-6 py-8 sm:px-8">
                         <div class="mb-5 flex flex-col items-center gap-2 lg:hidden">
                             <img src="{{ asset('images/sadaco-logo.jpg') }}" alt="SADACO Logo" class="h-16 w-16 rounded-full bg-white p-1 object-cover shadow-md">
                             <span class="text-base font-bold tracking-wider text-[#064e3b]">SADACO</span>

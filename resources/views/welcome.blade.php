@@ -8,7 +8,7 @@
         <div class="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
             <div class="grid items-center gap-10 lg:grid-cols-12">
                 <div class="lg:col-span-8">
-                    <div class="inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-amber-400/15 px-3.5 py-1 text-xs font-medium text-amber-200">
+                    <div class="sadaco-glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-medium text-amber-200">
                         <span class="h-1.5 w-1.5 rounded-full bg-amber-300"></span>
                         <span>Digos City, Davao del Sur &middot; CDA Reg. No. 9520-11018448</span>
                     </div>
@@ -45,9 +45,9 @@
                     </div>
                 </div>
 
-                {{-- Quick Cooperative Summary Card --}}
+                {{-- Quick Cooperative Summary Glass Card --}}
                 <div class="lg:col-span-4">
-                    <div class="rounded-2xl border border-white/15 bg-white/10 p-6 backdrop-blur-md">
+                    <div class="sadaco-glass-dark rounded-2xl p-6">
                         <p class="text-xs font-semibold uppercase tracking-wider text-amber-300">Member &amp; Farmer Services</p>
                         <ul class="mt-4 space-y-3.5 text-sm text-emerald-50">
                             <li class="flex items-start gap-3">
@@ -70,7 +70,7 @@
     </section>
 
     {{-- Step-by-Step Guide for Farmers --}}
-    <section class="border-b border-slate-200/80 bg-white">
+    <section class="border-b border-white/60 bg-white/55 backdrop-blur-md">
         <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -85,7 +85,7 @@
                     ['step' => 'Step 3', 'title' => 'Book or Apply Online', 'desc' => 'Reserve farm facilities right away, or upload your membership documents step by step.'],
                     ['step' => 'Step 4', 'title' => 'Visit SADACO Office', 'desc' => 'Complete PMES seminar and office payments with Official Receipts at Purok 5, San Agustin.'],
                 ] as $guide)
-                    <div class="rounded-xl border border-slate-200/80 bg-[#f8faf8] p-4">
+                    <div class="sadaco-glass rounded-xl p-4 transition hover:-translate-y-0.5">
                         <span class="inline-block rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-[#064e3b]">{{ $guide['step'] }}</span>
                         <h3 class="mt-2 text-sm font-semibold text-slate-900">{{ $guide['title'] }}</h3>
                         <p class="mt-1 text-xs leading-relaxed text-slate-600">{{ $guide['desc'] }}</p>

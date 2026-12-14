@@ -28,7 +28,7 @@
         </svg>
     </button>
 
-    <div id="{{ $uid }}" class="hidden absolute right-0 mt-2 w-40 rounded-md bg-white p-1.5 shadow-xl ring-1 ring-slate-200 z-50">
+    <div id="{{ $uid }}" class="sadaco-glass-menu hidden absolute right-0 mt-2 w-40 rounded-xl p-1.5 z-50">
         <p class="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
             {{ __('Language') }}
         </p>

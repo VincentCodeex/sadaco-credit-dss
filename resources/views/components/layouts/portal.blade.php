@@ -19,7 +19,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
-<body class="min-h-screen bg-[#f4f6f4] text-slate-800">
+<body class="min-h-screen text-slate-800">
     {{-- Zoom-Proof Sticky Top Bar --}}
     <header class="sadaco-topbar">
         <div class="mx-auto flex min-h-16 max-w-[1600px] items-center gap-3 px-4 sm:px-6">
@@ -66,7 +66,7 @@
                         @endif
                     </button>
 
-                    <div id="enigma-notif-menu" class="hidden absolute right-0 mt-2 w-72 sm:w-80 rounded-xl bg-white p-4 shadow-xl ring-1 ring-slate-200 z-50">
+                    <div id="enigma-notif-menu" class="sadaco-glass-menu hidden absolute right-0 mt-2 w-72 sm:w-80 rounded-xl p-4 z-50">
                         <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
                             <span class="text-sm font-semibold text-slate-800">{{ __('Notifications') }}</span>
                             <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">{{ $unreadCount }} {{ __('unread') }}</span>
@@ -96,7 +96,7 @@
                         <span class="hidden max-w-28 truncate text-xs font-medium sm:block">{{ $user->name }}</span>
                     </button>
 
-                    <div id="enigma-account-menu" class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-white p-2 text-slate-800 shadow-xl ring-1 ring-slate-200 z-50">
+                    <div id="enigma-account-menu" class="sadaco-glass-menu hidden absolute right-0 mt-2 w-56 rounded-xl p-2 text-slate-800 z-50">
                         <div class="border-b border-slate-100 px-3 py-2.5">
                             <p class="truncate text-sm font-semibold text-slate-900">{{ $user->name }}</p>
                             <p class="truncate text-xs text-slate-500">{{ $user->role->label() }}</p>
